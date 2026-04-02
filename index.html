@@ -3,799 +3,1395 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Spell Book — PHSFRS</title>
-<meta name="description" content="49 Spells from 49 AI/ML Books. Token-optimized reasoning protocols for AI operators.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+<title>The Spell Book - Dacia Ventures</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a28;--surface3:#222235;
-  --border:#2a2a3d;--text:#e0e0e8;--text2:#8888a0;--text3:#555570;
-  --accent:#7c5cfc;--accent2:#a78bfa;--accent-glow:rgba(124,92,252,0.15);
-  --s-tier:#ff6b6b;--a-tier:#ffd93d;--b-tier:#6bcb77;--c-tier:#4d96ff;
-  --chain:#ff9f43;--beast:#e056a0;
-  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  --mono:'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace;
-}
-html{scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
-a{color:var(--accent2);text-decoration:none}
-a:hover{text-decoration:underline}
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@700;900&family=Crimson+Text:ital,wght@0,400;0,700;1,400&family=MedievalSharp&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a1208;
+    color: #f0e6d0;
+    font-family: 'MedievalSharp', cursive;
+    min-height: 100vh;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .book {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 24px;
+    background: linear-gradient(180deg, #241c0e 0%, #1e1609 50%, #241c0e 100%);
+    min-height: 100vh;
+    border-left: 4px solid #5a4420;
+    border-right: 4px solid #5a4420;
+    box-shadow: inset 0 0 80px rgba(60, 45, 15, 0.3);
+  }
+  .title { text-align: center; padding: 40px 20px 15px; }
+  .title h1 {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    color: #ffd750;
+    text-shadow: 0 0 40px rgba(255,215,80,0.4), 0 2px 6px rgba(0,0,0,0.9);
+    letter-spacing: 5px;
+    margin-bottom: 8px;
+  }
+  .title .sub { font-family: 'Cinzel', serif; font-size: 1.1rem; color: #e0c878; letter-spacing: 6px; text-transform: uppercase; }
+  .title .tag { font-size: 0.95rem; color: #c4a860; margin-top: 6px; font-style: italic; }
 
-/* HEADER */
-.hero{text-align:center;padding:4rem 2rem 3rem;background:linear-gradient(180deg,rgba(124,92,252,0.08) 0%,transparent 100%);border-bottom:1px solid var(--border)}
-.hero h1{font-size:2.5rem;font-weight:800;letter-spacing:-0.02em;background:linear-gradient(135deg,#fff 0%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero .sub{color:var(--text2);font-size:1.1rem;margin-top:0.5rem}
-.hero .count{color:var(--text3);font-size:0.85rem;margin-top:0.25rem;font-family:var(--mono)}
+  /* SEARCH */
+  .search-wrap {
+    max-width: 500px; margin: 18px auto 0; position: relative;
+  }
+  .search-wrap input {
+    width: 100%; padding: 12px 18px 12px 42px;
+    background: rgba(30,24,10,0.95); border: 2px solid #5a4420; border-radius: 8px;
+    color: #f0e6d0; font-family: 'MedievalSharp', cursive; font-size: 1rem;
+    outline: none; transition: border-color 0.3s;
+  }
+  .search-wrap input::placeholder { color: #8a7040; }
+  .search-wrap input:focus { border-color: #ffd750; }
+  .search-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    color: #8a7040; font-size: 1.1rem; pointer-events: none;
+  }
 
-/* SEARCH + FILTER BAR */
-.controls{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem 2rem}
-.controls-inner{max-width:900px;margin:0 auto;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center}
-.search-box{flex:1;min-width:200px;position:relative}
-.search-box input{width:100%;padding:0.6rem 1rem 0.6rem 2.5rem;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:0.95rem;outline:none;transition:border-color 0.2s}
-.search-box input:focus{border-color:var(--accent)}
-.search-box .icon{position:absolute;left:0.75rem;top:50%;transform:translateY(-50%);color:var(--text3);font-size:0.9rem}
-.filter-btn{padding:0.5rem 1rem;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text2);font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.2s;text-transform:uppercase;letter-spacing:0.05em}
-.filter-btn:hover,.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.filter-btn[data-filter="s"].active{background:var(--s-tier);border-color:var(--s-tier)}
-.filter-btn[data-filter="a"].active{background:var(--a-tier);border-color:var(--a-tier);color:#000}
-.filter-btn[data-filter="b"].active{background:var(--b-tier);border-color:var(--b-tier);color:#000}
-.filter-btn[data-filter="c"].active{background:var(--c-tier);border-color:var(--c-tier)}
-.filter-btn[data-filter="chains"].active{background:var(--chain);border-color:var(--chain);color:#000}
-.filter-btn[data-filter="bestiary"].active{background:var(--beast);border-color:var(--beast)}
+  /* TABS */
+  .tabs { display: flex; justify-content: center; gap: 4px; margin: 16px 0 0; flex-wrap: wrap; }
+  .tab {
+    background: rgba(35,28,12,0.95); border: 2px solid #4a3818; border-bottom: none;
+    color: #c4a860; font-family: 'Cinzel', serif; padding: 12px 24px; cursor: pointer;
+    font-size: 0.9rem; border-radius: 8px 8px 0 0; transition: all 0.3s; letter-spacing: 1px;
+  }
+  .tab:hover { color: #ffd750; border-color: #6a5020; }
+  .tab.on { background: rgba(50,38,18,0.95); color: #ffd750; border-color: #ffd750; }
+  .pane { display: none; } .pane.on { display: block; }
 
-/* MAIN CONTENT */
-.main{max-width:900px;margin:0 auto;padding:2rem}
+  /* STATS */
+  .stats {
+    display: flex; justify-content: center; gap: 35px; padding: 16px;
+    margin: 20px 20px; background: rgba(40,30,12,0.9);
+    border: 2px solid #6a5020; border-radius: 10px; flex-wrap: wrap;
+  }
+  .st { text-align: center; }
+  .st .n { font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 900; color: #ffd750; }
+  .st .l { font-size: 0.75rem; color: #d4b868; text-transform: uppercase; letter-spacing: 2px; }
 
-/* SECTION HEADERS */
-.section-header{display:flex;align-items:center;gap:0.75rem;margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)}
-.section-header h2{font-size:1.4rem;font-weight:700}
-.tier-badge{padding:0.2rem 0.6rem;border-radius:4px;font-size:0.7rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase}
-.tier-badge.s{background:var(--s-tier);color:#000}
-.tier-badge.a{background:var(--a-tier);color:#000}
-.tier-badge.b{background:var(--b-tier);color:#000}
-.tier-badge.c{background:var(--c-tier);color:#fff}
-.tier-badge.chains{background:var(--chain);color:#000}
-.tier-badge.bestiary{background:var(--beast);color:#fff}
-.tier-desc{color:var(--text3);font-size:0.85rem;margin-left:auto}
+  /* FILTERS */
+  .filters { display: flex; justify-content: center; gap: 10px; margin: 15px 20px 25px; flex-wrap: wrap; }
+  .fbtn {
+    background: rgba(45,34,14,0.9); border: 2px solid #5a4420; color: #d4b868;
+    font-family: 'Cinzel', serif; padding: 7px 18px; cursor: pointer;
+    font-size: 0.82rem; border-radius: 6px; transition: all 0.3s;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .fbtn:hover { border-color: #ffd750; color: #ffd750; }
+  .fbtn.on { background: rgba(80,60,20,0.9); color: #ffd750; border-color: #ffd750; }
 
-/* SPELL CARDS */
-.spell-grid{display:grid;grid-template-columns:1fr;gap:0.75rem}
-.spell-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;transition:all 0.2s;cursor:default}
-.spell-card:hover{border-color:var(--accent);background:var(--surface2);box-shadow:0 0 20px var(--accent-glow)}
-.spell-card.hidden{display:none}
-.spell-top{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem}
-.spell-name{font-size:1.1rem;font-weight:700;color:#fff}
-.spell-trigger{font-family:var(--mono);font-size:0.75rem;color:var(--accent2);background:var(--accent-glow);padding:0.15rem 0.5rem;border-radius:4px;cursor:pointer;transition:background 0.2s;white-space:nowrap}
-.spell-trigger:hover{background:var(--accent);color:#fff}
-.spell-trigger.copied{background:#22c55e;color:#fff}
-.spell-benefit{color:var(--text);font-size:0.9rem;margin-bottom:0.75rem}
-.spell-protocol{margin:0;padding:0;list-style:none;counter-reset:step}
-.spell-protocol li{position:relative;padding-left:1.75rem;color:var(--text2);font-size:0.85rem;margin-bottom:0.25rem}
-.spell-protocol li::before{counter-increment:step;content:counter(step);position:absolute;left:0;color:var(--accent);font-weight:700;font-size:0.8rem;font-family:var(--mono)}
-.spell-tip{margin-top:0.5rem;padding:0.5rem 0.75rem;background:var(--surface3);border-radius:6px;font-size:0.8rem;color:var(--text2);border-left:2px solid var(--accent)}
-.spell-tip strong{color:var(--accent2)}
+  /* TIER */
+  .tier { margin: 0 20px 30px; }
+  .tier-head {
+    font-family: 'Cinzel', serif; font-size: 1.2rem; padding: 10px 20px;
+    margin-bottom: 16px; border-bottom: 3px solid; display: flex; align-items: center; gap: 10px;
+  }
+  .badge {
+    font-family: 'Cinzel Decorative', cursive; font-size: 1.4rem; font-weight: 900;
+    width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; border: 3px solid;
+  }
+  .ts .tier-head { border-color: #ff5555; color: #ff7777; }
+  .ts .badge { border-color: #ff5555; color: #ff5555; background: rgba(255,85,85,0.15); }
+  .ta .tier-head { border-color: #ffbb22; color: #ffdd66; }
+  .ta .badge { border-color: #ffbb22; color: #ffbb22; background: rgba(255,187,34,0.15); }
+  .tb .tier-head { border-color: #5599ff; color: #77bbff; }
+  .tb .badge { border-color: #5599ff; color: #5599ff; background: rgba(85,153,255,0.15); }
+  .tc .tier-head { border-color: #55bb55; color: #77dd77; }
+  .tc .badge { border-color: #55bb55; color: #55bb55; background: rgba(85,187,85,0.15); }
 
-/* CHAIN CARDS */
-.chain-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;transition:all 0.2s}
-.chain-card:hover{border-color:var(--chain);box-shadow:0 0 20px rgba(255,159,67,0.1)}
-.chain-card.hidden{display:none}
-.chain-name{font-size:1.05rem;font-weight:700;color:#fff}
-.chain-use{color:var(--text2);font-size:0.85rem;margin:0.25rem 0 0.5rem}
-.chain-flow{display:flex;align-items:center;gap:0.25rem;flex-wrap:wrap}
-.chain-spell{font-family:var(--mono);font-size:0.75rem;padding:0.2rem 0.5rem;background:var(--surface3);border-radius:4px;color:var(--accent2);white-space:nowrap}
-.chain-arrow{color:var(--text3);font-size:0.75rem}
+  /* SPELL CARDS */
+  .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .sc {
+    background: rgba(30,24,10,0.95); border: 2px solid #4a3818; border-radius: 10px;
+    overflow: hidden; cursor: pointer; transition: all 0.3s;
+  }
+  .sc:hover { border-color: #d4a840; transform: translateY(-2px); box-shadow: 0 4px 20px rgba(212,168,64,0.2); }
+  .sc.ex { grid-column: 1 / -1; }
+  .sc.hl { border-color: #ffd750; box-shadow: 0 0 20px rgba(255,215,80,0.3); }
+  .sc-top { padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+  .ts .dot { background: #ff5555; box-shadow: 0 0 8px #ff5555; }
+  .ta .dot { background: #ffbb22; box-shadow: 0 0 8px #ffbb22; }
+  .tb .dot { background: #5599ff; box-shadow: 0 0 8px #5599ff; }
+  .tc .dot { background: #55bb55; box-shadow: 0 0 8px #55bb55; }
+  .sn { font-family: 'Cinzel', serif; font-size: 1.1rem; font-weight: 700; color: #ffd750; flex: 1; }
+  .sb { font-size: 0.95rem; color: #e8d8b4; line-height: 1.5; margin-top: 4px; }
+  .trigger-word { font-family: 'Cinzel', serif; font-size: 0.72rem; color: #a08040; margin-top: 3px; letter-spacing: 1px; }
+  .arr { color: #a08040; font-size: 0.8rem; transition: transform 0.3s; margin-top: 4px; }
+  .sc.ex .arr { transform: rotate(180deg); }
 
-/* BESTIARY TABLE */
-.bestiary-grid{display:grid;grid-template-columns:1fr;gap:0.75rem}
-.beast-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;transition:all 0.2s}
-.beast-card:hover{border-color:var(--beast);box-shadow:0 0 20px rgba(224,86,160,0.1)}
-.beast-card.hidden{display:none}
-.beast-top{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.35rem}
-.beast-name{font-size:1.05rem;font-weight:700;color:#fff}
-.beast-danger{font-family:var(--mono);font-size:0.75rem;color:var(--s-tier)}
-.beast-problem{color:var(--text2);font-size:0.85rem;margin-bottom:0.5rem}
-.beast-counters{display:flex;gap:0.35rem;flex-wrap:wrap}
-.beast-counter{font-family:var(--mono);font-size:0.72rem;padding:0.15rem 0.45rem;background:rgba(224,86,160,0.15);border-radius:4px;color:var(--beast)}
+  .sd { display: none; padding: 4px 18px 18px; border-top: 2px solid #3a2c10; }
+  .sc.ex .sd { display: block; }
+  .sd-lbl { font-family: 'Cinzel', serif; font-size: 0.8rem; color: #ffd750; text-transform: uppercase; letter-spacing: 2px; margin: 12px 0 4px; }
+  .sd-txt { font-size: 0.95rem; color: #f0e6d0; line-height: 1.7; }
+  .gbox {
+    background: rgba(80,60,15,0.3); border-left: 4px solid #d4a840;
+    padding: 10px 14px; margin: 10px 0; font-size: 0.92rem; color: #f5e0a0;
+    line-height: 1.6; border-radius: 0 6px 6px 0;
+  }
+  .gbox::before { content: 'GAMING ANCHOR'; display: block; font-family: 'Cinzel', serif; font-size: 0.7rem; color: #d4a840; letter-spacing: 2px; margin-bottom: 4px; }
+  .pbox {
+    background: rgba(50,40,18,0.3); border-left: 4px solid #a08040;
+    padding: 10px 14px; margin: 10px 0; font-size: 0.92rem; color: #e8d8b4;
+    line-height: 1.6; border-radius: 0 6px 6px 0;
+  }
+  .pbox::before { content: 'PRO TIP'; display: block; font-family: 'Cinzel', serif; font-size: 0.7rem; color: #a08040; letter-spacing: 2px; margin-bottom: 4px; }
+  .src { font-size: 0.78rem; color: #907848; font-style: italic; margin-top: 8px; }
+  .hidden { display: none !important; }
 
-/* NAV DOTS */
-.nav-dots{position:fixed;right:1rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0.5rem;z-index:50}
-.nav-dot{width:8px;height:8px;border-radius:50%;background:var(--border);cursor:pointer;transition:all 0.2s}
-.nav-dot:hover,.nav-dot.active{background:var(--accent);transform:scale(1.3)}
+  /* BESTIARY — Interactive Diagnosis */
+  .best-section { margin: 20px; }
+  .best-section h2 {
+    font-family: 'Cinzel Decorative', cursive; font-size: 1.6rem; color: #ff6655;
+    text-align: center; margin-bottom: 6px; text-shadow: 0 0 25px rgba(255,80,60,0.3);
+  }
+  .best-sub { text-align: center; color: #c4a860; font-style: italic; margin-bottom: 24px; font-size: 0.95rem; }
+  .diag-input {
+    width: 100%; box-sizing: border-box; padding: 16px 20px; font-size: 1.05rem;
+    background: rgba(15,8,6,0.95); border: 2px solid #4a2018; border-radius: 10px;
+    color: #f5e0a0; font-family: 'Crimson Text', serif; resize: vertical; min-height: 80px;
+    transition: border-color 0.3s;
+  }
+  .diag-input:focus { outline: none; border-color: #cc4040; box-shadow: 0 0 20px rgba(200,60,40,0.2); }
+  .diag-input::placeholder { color: #6a4a3a; }
+  .diag-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .diag-ex-btn {
+    background: rgba(40,30,15,0.8); border: 1px solid #5a4420; color: #c4a860; font-size: 0.82rem;
+    padding: 6px 14px; border-radius: 20px; cursor: pointer; transition: all 0.2s;
+    font-family: 'Crimson Text', serif;
+  }
+  .diag-ex-btn:hover { border-color: #cc4040; color: #ff8877; background: rgba(60,20,15,0.5); }
+  .diag-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .diag-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, #8b2020, #cc4040); border: 1px solid #ff6655;
+    color: #ffe8cc; font-family: 'Cinzel', serif; font-size: 0.9rem; padding: 10px 24px;
+    border-radius: 6px; cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 2px;
+  }
+  .diag-btn:hover { background: linear-gradient(135deg, #aa3030, #dd5555); transform: translateY(-1px); }
+  .diag-btn .mm-spinner { width: 14px; height: 14px; border-width: 2px; display: none; }
+  .diag-btn.scanning .mm-spinner { display: inline-block; }
+  .diag-browse {
+    background: linear-gradient(135deg, #2a2010, #3a2a15); border: 1px solid #5a4420; color: #c4a860;
+  }
+  .diag-browse:hover { background: linear-gradient(135deg, #3a2a15, #4a3a20); border-color: #8a6430; }
+  .diag-browse.active { border-color: #cc4040; color: #ff8877; }
+  .dm-sev-5 { border-left: 4px solid #ff2020; }
+  .dm-sev-4 { border-left: 4px solid #ff6644; }
+  .dm-sev-3 { border-left: 4px solid #cc8830; }
+  .dm-sev-2 { border-left: 4px solid #88884a; }
+  .dm-sev-1 { border-left: 4px solid #5a5a3a; }
+  .diag-results { margin-top: 24px; }
+  .diag-empty { text-align: center; color: #6a4a3a; font-style: italic; padding: 40px 0; font-size: 1rem; }
+  .diag-match {
+    background: rgba(25,12,10,0.95); border: 2px solid #4a2018; border-radius: 10px;
+    padding: 18px 20px; margin-bottom: 14px; transition: all 0.3s; animation: fadeIn 0.4s ease;
+  }
+  .diag-match:hover { border-color: #cc4040; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .dm-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .dm-icon { font-size: 1.4rem; }
+  .dm-name { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700; color: #ff8877; flex: 1; }
+  .dm-score { font-family: 'Cinzel', serif; font-size: 0.8rem; color: #cc4040; background: rgba(200,60,40,0.15); padding: 2px 10px; border-radius: 4px; }
+  .dm-problem { font-size: 0.92rem; color: #e8d8b4; line-height: 1.5; margin-bottom: 10px; }
+  .dm-insight { font-size: 0.88rem; color: #c4a860; line-height: 1.5; font-style: italic; margin-bottom: 10px; }
+  .dm-rx { margin-top: 6px; }
+  .dm-rx-label { font-family: 'Cinzel', serif; font-size: 0.75rem; color: #44aa44; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+  .dm-spells { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cast-tag {
+    background: rgba(40,80,40,0.4); border: 1px solid #44aa44; color: #88dd88;
+    font-family: 'Cinzel', serif; font-size: 0.75rem; padding: 4px 12px; border-radius: 4px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .cast-tag:hover { background: rgba(60,120,60,0.6); color: #bbffbb; border-color: #66dd66; }
+  .dm-direct { margin-top: 16px; padding-top: 14px; border-top: 1px solid #3a1810; }
+  .dm-direct-label { font-family: 'Cinzel', serif; font-size: 0.75rem; color: #a08040; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+  .dm-direct-spell {
+    background: rgba(30,15,10,0.9); border: 1px solid #3a2018; border-radius: 8px;
+    padding: 12px 14px; margin-bottom: 8px; cursor: pointer; transition: all 0.3s;
+  }
+  .dm-direct-spell:hover { border-color: #cc4040; }
+  .dm-ds-name { font-family: 'Cinzel', serif; font-size: 0.9rem; color: #ff8877; font-weight: 700; }
+  .dm-ds-trigger { font-size: 0.8rem; color: #44aa44; margin-top: 2px; }
+  .dm-ds-desc { font-size: 0.85rem; color: #e8d8b4; margin-top: 4px; line-height: 1.4; }
+  @keyframes monspin { to { transform: rotate(360deg); } }
+  .mm-spinner {
+    flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid #cc4040; border-top-color: transparent;
+    animation: monspin 1s linear infinite;
+  }
 
-/* FOOTER */
-.footer{text-align:center;padding:3rem 2rem;color:var(--text3);font-size:0.8rem;border-top:1px solid var(--border);margin-top:3rem}
+  /* CHAINS */
+  .ch-section { margin: 20px; }
+  .ch-section h2 { font-family: 'Cinzel', serif; font-size: 1.4rem; color: #ffd750; text-align: center; margin-bottom: 8px; }
+  .ch-sub { text-align: center; color: #c4a860; font-style: italic; margin-bottom: 20px; font-size: 0.95rem; }
+  .ch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .cc {
+    background: rgba(35,28,12,0.95); border: 2px solid #5a4420; border-radius: 8px;
+    padding: 16px 18px; transition: all 0.3s;
+  }
+  .cc:hover { border-color: #ffd750; }
+  .cc h3 { font-family: 'Cinzel', serif; font-size: 1rem; color: #ffd750; margin-bottom: 4px; }
+  .cc .when { font-size: 0.85rem; color: #c4a860; font-style: italic; margin-bottom: 10px; }
+  .chain-steps { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chain-spell {
+    background: rgba(60,45,15,0.6); border: 1px solid #8a6a20; color: #ffd750;
+    font-family: 'Cinzel', serif; font-size: 0.8rem; padding: 5px 12px; border-radius: 5px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .chain-spell:hover { background: rgba(100,75,20,0.8); border-color: #ffd750; }
+  .chain-arrow { color: #6a5020; font-size: 0.9rem; }
 
-/* TOAST */
-.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--accent);color:#fff;padding:0.5rem 1.25rem;border-radius:8px;font-size:0.85rem;font-weight:600;opacity:0;transition:all 0.3s;z-index:200;pointer-events:none}
-.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  /* INSTALL */
+  .install-section { margin: 20px; }
+  .install-section h2 {
+    font-family: 'Cinzel Decorative', cursive; font-size: 1.5rem; color: #ffd750;
+    text-align: center; margin-bottom: 8px;
+  }
+  .install-sub { text-align: center; color: #c4a860; font-style: italic; margin-bottom: 20px; font-size: 0.95rem; }
+  .install-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .install-card {
+    background: rgba(30,24,10,0.95); border: 2px solid #5a4420; border-radius: 10px;
+    padding: 20px; text-align: center; cursor: pointer; transition: all 0.3s;
+  }
+  .install-card:hover { border-color: #ffd750; }
+  .install-card.sel { border-color: #ffd750; background: rgba(50,38,18,0.95); }
+  .install-card h3 { font-family: 'Cinzel', serif; font-size: 1rem; color: #ffd750; margin-bottom: 6px; }
+  .install-card p { font-size: 0.88rem; color: #c4a860; }
+  .install-card .eff { font-size: 0.8rem; color: #77dd77; margin-top: 6px; }
+  .code-block {
+    background: rgba(15,12,5,0.95); border: 2px solid #4a3818; border-radius: 8px;
+    padding: 18px; margin-top: 16px; position: relative; max-height: 400px; overflow-y: auto;
+  }
+  .code-block pre {
+    font-family: 'Courier New', monospace; font-size: 0.85rem; color: #e8d8b4;
+    line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+  }
+  .copy-btn {
+    position: sticky; top: 0; float: right;
+    background: rgba(80,60,20,0.9); border: 2px solid #ffd750; color: #ffd750;
+    font-family: 'Cinzel', serif; padding: 6px 16px; cursor: pointer;
+    font-size: 0.8rem; border-radius: 5px; transition: all 0.2s; z-index: 2;
+  }
+  .copy-btn:hover { background: rgba(120,90,30,0.9); }
+  .copy-btn.copied { background: rgba(40,100,40,0.9); border-color: #55bb55; color: #88dd88; }
 
-/* MOBILE */
-@media(max-width:640px){
-  .hero{padding:2.5rem 1.25rem 2rem}
-  .hero h1{font-size:1.75rem}
-  .controls{padding:0.75rem 1rem}
-  .main{padding:1rem}
-  .spell-card,.chain-card,.beast-card{padding:1rem}
-  .nav-dots{display:none}
-  .chain-flow{gap:0.15rem}
-  .tier-desc{display:none}
-}
+  /* PRIMER */
+  .primer { margin: 20px; }
+  .prim-box {
+    background: rgba(35,28,12,0.95); border: 2px solid #5a4420;
+    border-radius: 10px; padding: 28px;
+  }
+  .prim-box h2 { font-family: 'Cinzel Decorative', cursive; font-size: 1.5rem; color: #ffd750; text-align: center; margin-bottom: 18px; }
+  .prim-box p { color: #e8d8b4; margin-bottom: 12px; font-size: 1.02rem; line-height: 1.7; }
+  .prim-box strong { color: #ffd750; }
+  .prim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 18px 0; }
+  .pc { background: rgba(25,20,8,0.9); border: 2px solid #4a3818; border-radius: 8px; padding: 18px; text-align: center; }
+  .pc .pi { font-size: 2rem; margin-bottom: 8px; display: block; }
+  .pc h3 { font-family: 'Cinzel', serif; color: #ffd750; font-size: 1.05rem; margin-bottom: 6px; }
+  .pc p { font-size: 0.88rem; color: #d4c498; margin-bottom: 0; }
+
+  .footer { text-align: center; padding: 35px 20px; color: #8a7040; font-size: 0.85rem; border-top: 2px solid #3a2c10; margin-top: 20px; }
+
+  /* SPELL PREVIEW OVERLAY */
+  .sp-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(5,3,1,0.85); z-index: 1000; justify-content: center; align-items: center;
+    animation: fadeIn 0.2s ease;
+  }
+  .sp-overlay.open { display: flex; }
+  .sp-card {
+    background: linear-gradient(180deg, #2a200e, #1e1609); border: 2px solid #ffd750;
+    border-radius: 14px; max-width: 640px; width: 92%; max-height: 85vh; overflow-y: auto;
+    padding: 28px 24px; position: relative; box-shadow: 0 0 60px rgba(255,215,80,0.15);
+    animation: fadeIn 0.3s ease;
+  }
+  .sp-close {
+    position: absolute; top: 12px; right: 16px; background: none; border: none;
+    color: #c4a860; font-size: 1.6rem; cursor: pointer; line-height: 1;
+  }
+  .sp-close:hover { color: #ffd750; }
+  .sp-tier { display: inline-block; font-family: 'Cinzel Decorative', cursive; font-size: 0.85rem; font-weight: 900; padding: 2px 10px; border-radius: 4px; margin-bottom: 8px; }
+  .sp-tier-s { background: rgba(255,85,85,0.2); color: #ff7777; border: 1px solid #ff5555; }
+  .sp-tier-a { background: rgba(255,187,34,0.2); color: #ffdd66; border: 1px solid #ffbb22; }
+  .sp-tier-b { background: rgba(85,153,255,0.2); color: #77bbff; border: 1px solid #5599ff; }
+  .sp-tier-c { background: rgba(85,187,85,0.2); color: #77dd77; border: 1px solid #55bb55; }
+  .sp-name { font-family: 'Cinzel Decorative', cursive; font-size: 1.4rem; color: #ffd750; margin-bottom: 4px; }
+  .sp-trigger { font-family: 'Cinzel', serif; font-size: 0.8rem; color: #44aa44; margin-bottom: 12px; }
+  .sp-benefit { font-size: 1rem; color: #e8d8b4; line-height: 1.6; margin-bottom: 14px; }
+  .sp-section-label { font-family: 'Cinzel', serif; font-size: 0.75rem; color: #ffd750; text-transform: uppercase; letter-spacing: 2px; margin: 14px 0 6px; }
+  .sp-how { font-size: 0.95rem; color: #f0e6d0; line-height: 1.7; margin-bottom: 10px; }
+  .sp-go-btn {
+    display: inline-block; margin-top: 14px; padding: 8px 20px;
+    background: linear-gradient(135deg, #5a4420, #8a6a30); border: 1px solid #ffd750;
+    color: #ffd750; font-family: 'Cinzel', serif; font-size: 0.82rem; border-radius: 5px;
+    cursor: pointer; text-transform: uppercase; letter-spacing: 2px; transition: all 0.2s;
+  }
+  .sp-go-btn:hover { background: linear-gradient(135deg, #8a6a30, #aa8a40); }
+
+  @media (max-width: 600px) {
+    .sgrid, .best-grid, .ch-grid { grid-template-columns: 1fr; }
+    .stats { gap: 16px; }
+    body { font-size: 16px; }
+    .install-options { grid-template-columns: 1fr; }
+    .sp-card { width: 96%; padding: 20px 16px; }
+  }
 </style>
 </head>
 <body>
-
-<div class="hero">
-  <h1>The Spell Book</h1>
-  <p class="sub">49 Spells from 49 AI/ML Books</p>
-  <p class="count">PHSFRS Reasoning OS</p>
-</div>
-
-<div class="controls">
-  <div class="controls-inner">
-    <div class="search-box">
-      <span class="icon">&#x1F50D;</span>
-      <input type="text" id="search" placeholder="Search spells, triggers, chains, monsters..." autocomplete="off">
-    </div>
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="s">S</button>
-    <button class="filter-btn" data-filter="a">A</button>
-    <button class="filter-btn" data-filter="b">B</button>
-    <button class="filter-btn" data-filter="c">C</button>
-    <button class="filter-btn" data-filter="chains">Chains</button>
-    <button class="filter-btn" data-filter="bestiary">Bestiary</button>
-  </div>
-</div>
-
-<div class="main" id="main">
-  <!-- S-TIER -->
-  <div class="section-header" data-section="s" id="sec-s">
-    <span class="tier-badge s">S-Tier</span>
-    <h2>Use Constantly</h2>
-    <span class="tier-desc">5 spells</span>
-  </div>
-  <div class="spell-grid" data-tier="s">
-
-    <div class="spell-card" data-tier="s" data-name="swot x3" data-trigger="swot this">
-      <div class="spell-top">
-        <span class="spell-name">SWOT x3</span>
-        <span class="spell-trigger" data-copy="SWOT this">"SWOT this"</span>
-      </div>
-      <p class="spell-benefit">Expose every hidden flaw in your plan. Three passes, each deeper than the last.</p>
-      <ol class="spell-protocol">
-        <li>Run full SWOT</li>
-        <li>Feed round 1 into round 2 - challenge assumptions</li>
-        <li>Synthesize all three into final plan with confidence %</li>
-      </ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Each round is a weak learner. The compounding across three is the whole point - don't skip rounds.</div>
-    </div>
-
-    <div class="spell-card" data-tier="s" data-name="red team" data-trigger="red team this">
-      <div class="spell-top">
-        <span class="spell-name">RED TEAM</span>
-        <span class="spell-trigger" data-copy="Red team this">"Red team this"</span>
-      </div>
-      <p class="spell-benefit">Destroy your own plan before the market does. Find every way it can fail.</p>
-      <ol class="spell-protocol">
-        <li>Take your plan as-is</li>
-        <li>Switch sides - become the attacker</li>
-        <li>List every failure mode, then revise to survive them all</li>
-      </ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Attack the WHOLE plan, not just obvious weak points. Quality opposition > quantity of iterations.</div>
-    </div>
-
-    <div class="spell-card" data-tier="s" data-name="blue team" data-trigger="blue team this">
-      <div class="spell-top">
-        <span class="spell-name">BLUE TEAM</span>
-        <span class="spell-trigger" data-copy="Blue team this">"Blue team this"</span>
-      </div>
-      <p class="spell-benefit">Aggressively find every path to SUCCESS. Beam search across approaches, ensemble winners, kill losers.</p>
-      <ol class="spell-protocol">
-        <li>Take the objective as-is</li>
-        <li>Switch sides - become the attacker FOR the objective</li>
-        <li>Generate 3-5 independent attack vectors toward success simultaneously</li>
-        <li>Run each path forward aggressively - no asking, no pausing</li>
-        <li>Kill paths that stall. Double down on traction. Ensemble survivors</li>
-      </ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Red Team finds ways to fail. Blue Team finds ways to WIN. Same adversarial energy, opposite polarity.</div>
-    </div>
-
-    <div class="spell-card" data-tier="s" data-name="drift" data-trigger="check for drift">
-      <div class="spell-top">
-        <span class="spell-name">DRIFT</span>
-        <span class="spell-trigger" data-copy="Check for drift">"Check for drift"</span>
-      </div>
-      <p class="spell-benefit">Catch when the world moved but your strategy didn't. The silent killer.</p>
-      <ol class="spell-protocol">
-        <li>Compare current reality against your assumptions</li>
-        <li>Check: inputs changed? Outcomes changed? Rules changed?</li>
-        <li>If yes - retrain, don't patch</li>
-      </ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Concept drift is deadliest - same inputs, different outcomes. Monitor recent windows, not lifetime averages.</div>
-    </div>
-
-    <div class="spell-card" data-tier="s" data-name="cost of wrong" data-trigger="what's the cost of wrong">
-      <div class="spell-top">
-        <span class="spell-name">COST OF WRONG</span>
-        <span class="spell-trigger" data-copy="What's the cost of wrong?">"What's the cost of wrong?"</span>
-      </div>
-      <p class="spell-benefit">Know which mistake will bankrupt you, then protect against THAT one.</p>
-      <ol class="spell-protocol">
-        <li>Missing an opportunity vs wasting resources - which costs more?</li>
-        <li>Tune your threshold toward catching the expensive mistake</li>
-        <li>Accept more of the cheap error to prevent the fatal one</li>
-      </ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> The threshold is a BUSINESS decision, not a technical one. Medical: catch all cancers. Spam: block all spam.</div>
-    </div>
-
+<div class="book">
+  <div class="title">
+    <h1>The Spell Book</h1>
+    <div class="sub">Dacia Ventures</div>
+    <div class="tag">50 spells from 49 books. One-word triggers for complete thinking frameworks.</div>
   </div>
 
-  <!-- A-TIER -->
-  <div class="section-header" data-section="a" id="sec-a">
-    <span class="tier-badge a">A-Tier</span>
-    <h2>High Frequency</h2>
-    <span class="tier-desc">18 spells</span>
-  </div>
-  <div class="spell-grid" data-tier="a">
-
-    <div class="spell-card" data-tier="a" data-name="ablate" data-trigger="ablate this">
-      <div class="spell-top"><span class="spell-name">ABLATE</span><span class="spell-trigger" data-copy="Ablate this">"Ablate this"</span></div>
-      <p class="spell-benefit">Find what's actually critical by removing things one at a time.</p>
-      <ol class="spell-protocol"><li>List every component</li><li>Remove one - what breaks?</li><li>Breaks badly = critical. Nothing changes = cut it</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Most dangerous: components that SEEM removable but cause cascade failures downstream.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="distill" data-trigger="distill this">
-      <div class="spell-top"><span class="spell-name">DISTILL</span><span class="spell-trigger" data-copy="Distill this">"Distill this"</span></div>
-      <p class="spell-benefit">Compress anything to 2 sentences. If you can't, you don't understand it yet.</p>
-      <ol class="spell-protocol"><li>Take the full complex thing</li><li>Compress to 2 sentences retaining 90% value</li><li>That becomes the operating directive</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Preserve confidence levels, not just decisions. 'We're 60% sure' beats 'Do X.'</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="loss function" data-trigger="what's the loss function">
-      <div class="spell-top"><span class="spell-name">LOSS FUNCTION</span><span class="spell-trigger" data-copy="What's the loss function?">"What's the loss function?"</span></div>
-      <p class="spell-benefit">Define exactly what you're optimizing BEFORE you start solving anything.</p>
-      <ol class="spell-protocol"><li>State the metric in one sentence</li><li>If you can't state it, you don't understand the problem</li><li>Every decision optimizes against this metric</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> 'Maximize revenue' vs 'maximize profit' vs 'maximize LTV' - same system, completely different behavior.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="curriculum" data-trigger="curriculum this">
-      <div class="spell-top"><span class="spell-name">CURRICULUM</span><span class="spell-trigger" data-copy="Curriculum this">"Curriculum this"</span></div>
-      <p class="spell-benefit">Learn in order: easy then hard. The sequence IS the shortcut.</p>
-      <ol class="spell-protocol"><li>Start easy - build confidence and fundamentals</li><li>Medium once easy is mastered</li><li>Hard only after medium clicks</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Bengio proved: ordered training converges FASTER than random. The ordering IS the optimization.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="reward" data-trigger="check the reward">
-      <div class="spell-top"><span class="spell-name">REWARD</span><span class="spell-trigger" data-copy="Check the reward">"Check the reward"</span></div>
-      <p class="spell-benefit">Your system optimizes for whatever you reward. Get the reward wrong, get gamed.</p>
-      <ol class="spell-protocol"><li>Define what 'good output' looks like - be specific</li><li>Shape: +quality, +speed, -cost</li><li>If agents start gaming it, the reward is wrong (Goodhart's Law)</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> 'Ticket complete' doesn't mean 'valuable output.' Shape for actual value.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="bandit" data-trigger="run a bandit">
-      <div class="spell-top"><span class="spell-name">BANDIT</span><span class="spell-trigger" data-copy="Run a bandit">"Run a bandit"</span></div>
-      <p class="spell-benefit">70% on what works, 30% on experiments. Adjust dynamically as evidence arrives.</p>
-      <ol class="spell-protocol"><li>Split resources: proven winners vs experiments</li><li>As evidence comes in, shift allocation</li><li>Winners get more. Losers get cut. Real-time.</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Thompson Sampling: the less you know about an option, the more you explore it.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="transfer" data-trigger="transfer from">
-      <div class="spell-top"><span class="spell-name">TRANSFER</span><span class="spell-trigger" data-copy="Transfer from">"Transfer from"</span></div>
-      <p class="spell-benefit">Already solved something similar? Clone 80%, customize 20%. Skip the cold start.</p>
-      <ol class="spell-protocol"><li>Take reasoning/process from Domain A</li><li>Apply to Domain B - 80% reuse, 20% customize</li><li>Months collapse to weeks</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Deeper layers transfer better. Industry knowledge transfers; product positioning needs customization.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="calibrate" data-trigger="calibrate this">
-      <div class="spell-top"><span class="spell-name">CALIBRATE</span><span class="spell-trigger" data-copy="Calibrate this">"Calibrate this"</span></div>
-      <p class="spell-benefit">Is your system's confidence actually matched to reality? Overconfidence kills.</p>
-      <ol class="spell-protocol"><li>Says 90% confident - is it right 90% of the time?</li><li>Track actual hit rate vs stated confidence</li><li>An agent that says 'I'm not sure' is more valuable than one always at 95%</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> If it claims 95% but hits 70%, discount all future claims by 25%.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="attention" data-trigger="what deserves attention">
-      <div class="spell-top"><span class="spell-name">ATTENTION</span><span class="spell-trigger" data-copy="What deserves attention?">"What deserves attention?"</span></div>
-      <p class="spell-benefit">Not all signals are equal. Weight by relevance, ignore the noise.</p>
-      <ol class="spell-protocol"><li>Don't process all inputs equally</li><li>Identify which signals actually matter</li><li>Multi-head: check multiple hypotheses simultaneously</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Query = what am I deciding? Keys = all info. Attention score = which keys matter for this query.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="foundation" data-trigger="foundation first">
-      <div class="spell-top"><span class="spell-name">FOUNDATION</span><span class="spell-trigger" data-copy="Foundation first">"Foundation first"</span></div>
-      <p class="spell-benefit">Use existing platforms before building custom. Use > Prompt > Fine-tune > Build.</p>
-      <ol class="spell-protocol"><li>Try existing tools as-is first</li><li>Customize/prompt second</li><li>Build custom ONLY when nothing exists</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> 80% solved by prompting. 15% by fine-tuning. 5% actually need custom.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="leakage" data-trigger="check for leakage">
-      <div class="spell-top"><span class="spell-name">LEAKAGE</span><span class="spell-trigger" data-copy="Check for leakage">"Check for leakage"</span></div>
-      <p class="spell-benefit">If your results seem too good, your test is contaminated. All metrics are lies.</p>
-      <ol class="spell-protocol"><li>Is training data leaking into test data?</li><li>Temporal leakage is sneakiest - using future to predict past</li><li>'Too good to be true' = investigate leakage FIRST</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Segregate ruthlessly. Temporal splits for anything time-based.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="curate" data-trigger="curate the inputs">
-      <div class="spell-top"><span class="spell-name">CURATE</span><span class="spell-trigger" data-copy="Curate the inputs">"Curate the inputs"</span></div>
-      <p class="spell-benefit">10K clean inputs beat 1M noisy ones. Quality over quantity, always.</p>
-      <ol class="spell-protocol"><li>Filter: remove garbage (rule-based first)</li><li>Deduplicate: copies cause overfitting</li><li>Spot-check: manually verify a sample</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> One great ticket beats five vague ones. Curate your inputs.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="latent" data-trigger="find the latent variables">
-      <div class="spell-top"><span class="spell-name">LATENT</span><span class="spell-trigger" data-copy="Find the latent variables">"Find the latent variables"</span></div>
-      <p class="spell-benefit">Find the 5-10 hidden variables that drive 90% of visible behavior.</p>
-      <ol class="spell-protocol"><li>Don't operate on surface symptoms</li><li>Find the lower-dimensional controls underneath</li><li>Those variables ARE the control panel</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Customers aren't 1000 data points. They're 5-10 factors: price sensitivity, loyalty, frequency.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="align" data-trigger="align this">
-      <div class="spell-top"><span class="spell-name">ALIGN</span><span class="spell-trigger" data-copy="Align this">"Align this"</span></div>
-      <p class="spell-benefit">Your system is capable but unhelpful? That's an alignment problem, not a capability one.</p>
-      <ol class="spell-protocol"><li>Gap between 'technically works' and 'actually useful' = alignment gap</li><li>Fix with preference data - show good vs bad examples</li><li>Competent but useless = wrong alignment, not missing ability</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Most agent problems are alignment, not capability. Fix with examples in instructions, not more power.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="embed" data-trigger="embed this">
-      <div class="spell-top"><span class="spell-name">EMBED</span><span class="spell-trigger" data-copy="Embed this">"Embed this"</span></div>
-      <p class="spell-benefit">Turn complex things into comparable numbers. Search, compare, and match anything.</p>
-      <ol class="spell-protocol"><li>Convert anything (people, products, text) into number arrays</li><li>Similar things = close numbers. Different = far apart</li><li>Search/compare/cluster becomes trivial</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> King - Man + Woman = Queen. The vector space captures RELATIONSHIPS, not just labels.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="adversarial" data-trigger="adversarial test this">
-      <div class="spell-top"><span class="spell-name">ADVERSARIAL</span><span class="spell-trigger" data-copy="Adversarial test this">"Adversarial test this"</span></div>
-      <p class="spell-benefit">Test with hostile inputs designed to break you. Find exploits before enemies do.</p>
-      <ol class="spell-protocol"><li>Don't test with normal inputs - test with HOSTILE ones</li><li>Tiny changes that flip outputs = vulnerability found</li><li>Find them before competitors/users do</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Adding invisible noise can flip 99.9% panda to 99.9% gibbon. Confident predictions sit on razor edges.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="pipeline" data-trigger="pipeline this">
-      <div class="spell-top"><span class="spell-name">PIPELINE</span><span class="spell-trigger" data-copy="Pipeline this">"Pipeline this"</span></div>
-      <p class="spell-benefit">Chain stages where each feeds the next. Bottleneck stage = optimize THAT one.</p>
-      <ol class="spell-protocol"><li>Break complex process into sequential stages</li><li>Each stage: one job, clear input/output</li><li>Find the bottleneck stage - optimize only that (Goldratt)</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> You can swap any stage independently. New model? Swap it. Better filter? Drop it in.</div>
-    </div>
-
-    <div class="spell-card" data-tier="a" data-name="feature engineer" data-trigger="engineer the features">
-      <div class="spell-top"><span class="spell-name">FEATURE ENGINEER</span><span class="spell-trigger" data-copy="Engineer the features">"Engineer the features"</span></div>
-      <p class="spell-benefit">The right inputs matter more than the right model. Show garbage, get garbage.</p>
-      <ol class="spell-protocol"><li>Raw data is rarely ready - transform into informative signals</li><li>Domain knowledge beats fancy algorithms</li><li>If the signal isn't in your features, no model finds it</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Feature engineering won more Kaggle competitions than model architecture.</div>
-    </div>
-
+  <div class="search-wrap">
+    <span class="search-icon">&#x1F50D;</span>
+    <input type="text" id="search" placeholder="Search spells, monsters, or problems..." oninput="doSearch(this.value)">
   </div>
 
-  <!-- B-TIER -->
-  <div class="section-header" data-section="b" id="sec-b">
-    <span class="tier-badge b">B-Tier</span>
-    <h2>Situational</h2>
-    <span class="tier-desc">16 spells</span>
-  </div>
-  <div class="spell-grid" data-tier="b">
-
-    <div class="spell-card" data-tier="b" data-name="ensemble" data-trigger="ensemble this">
-      <div class="spell-top"><span class="spell-name">ENSEMBLE</span><span class="spell-trigger" data-copy="Ensemble this">"Ensemble this"</span></div>
-      <p class="spell-benefit">Three independent solutions fused into one. The errors cancel out.</p>
-      <ol class="spell-protocol"><li>Generate 3 independent approaches (no cross-contamination)</li><li>Evaluate each on your metric</li><li>Fuse best elements</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Independence is critical. Same logic = same errors. Different angles = different errors = they cancel.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="regularize" data-trigger="regularize this">
-      <div class="spell-top"><span class="spell-name">REGULARIZE</span><span class="spell-trigger" data-copy="Regularize this">"Regularize this"</span></div>
-      <p class="spell-benefit">Does it work in 3 different scenarios? If not, simplify until it generalizes.</p>
-      <ol class="spell-protocol"><li>Test across 3+ different scenarios</li><li>If it only works for one case, it's overfit</li><li>Add constraints. Simplify. Prefer flexible over specialized</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> L1 deletes useless things. L2 moderates everything. Dropout forces redundancy.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="backprop" data-trigger="backprop this failure">
-      <div class="spell-top"><span class="spell-name">BACKPROP</span><span class="spell-trigger" data-copy="Backprop this failure">"Backprop this failure"</span></div>
-      <p class="spell-benefit">Trace any failure backward through the decision chain to the actual root cause.</p>
-      <ol class="spell-protocol"><li>Start at the failure</li><li>Trace backward - at each node: did this help or hurt?</li><li>Biggest error contribution = root cause. Fix THAT, not symptoms</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Bad output -> wrong agent -> unclear ticket -> rushed dispatch -> one bad instruction line. Fix the line.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="hedge" data-trigger="hedge this">
-      <div class="spell-top"><span class="spell-name">HEDGE</span><span class="spell-trigger" data-copy="Hedge this">"Hedge this"</span></div>
-      <p class="spell-benefit">No single point of failure. If one thing dies, the system survives.</p>
-      <ol class="spell-protocol"><li>Identify irreplaceable components</li><li>Build backup paths for each</li><li>Test: randomly remove one component. Does it survive?</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Dropout: randomly disable 50% of neurons, forcing every neuron to be useful. Apply to your stack.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="active" data-trigger="active learn this">
-      <div class="spell-top"><span class="spell-name">ACTIVE</span><span class="spell-trigger" data-copy="Active learn this">"Active learn this"</span></div>
-      <p class="spell-benefit">Ask the most informative questions first. 2-10x more signal per question.</p>
-      <ol class="spell-protocol"><li>Don't sample randomly - target the most uncertain cases</li><li>Boundary cases teach 20x more than obvious ones</li><li>Each question maximizes information gained</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Find the 50 people at the boundary of buying vs not. They teach more than 500 confirmed fans.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="lab vs live" data-trigger="lab or live">
-      <div class="spell-top"><span class="spell-name">LAB vs LIVE</span><span class="spell-trigger" data-copy="Lab or live?">"Lab or live?"</span></div>
-      <p class="spell-benefit">Lab metrics lie. Test in actual production conditions or you'll be surprised.</p>
-      <ol class="spell-protocol"><li>Lab: clean data, infinite time, controlled conditions</li><li>Production: noise, latency, edge cases, real users</li><li>Build canary deployments (5% real traffic) to bridge the gap</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Shadow mode: run new system alongside old, compare results before switching.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="compress" data-trigger="compress this">
-      <div class="spell-top"><span class="spell-name">COMPRESS</span><span class="spell-trigger" data-copy="Compress this">"Compress this"</span></div>
-      <p class="spell-benefit">Same quality at a fraction of the cost. Cut waste, not capability.</p>
-      <ol class="spell-protocol"><li>Reduce precision where it doesn't matter (quantize)</li><li>Process similar operations together (batch)</li><li>Generate multiple candidates in parallel, verify once (speculative)</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> 32-bit to 4-bit quantization = 4-8x faster with minimal quality loss. Most precision is WASTED.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="mode lock" data-trigger="check for mode lock">
-      <div class="spell-top"><span class="spell-name">MODE LOCK</span><span class="spell-trigger" data-copy="Check for mode lock">"Check for mode lock"</span></div>
-      <p class="spell-benefit">System gives the same answer every time? Inject diversity. Break out of the rut.</p>
-      <ol class="spell-protocol"><li>Recognize: one path is over-rewarded, alternatives starved</li><li>Inject noise, change the reward, penalize repetition</li><li>Force exploration of alternatives</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> If every report sounds the same, every hire looks the same - you've mode-collapsed.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="scaffold" data-trigger="scaffold this">
-      <div class="spell-top"><span class="spell-name">SCAFFOLD</span><span class="spell-trigger" data-copy="Scaffold this">"Scaffold this"</span></div>
-      <p class="spell-benefit">Structure the reasoning BEFORE expecting the answer. 2-5x fewer errors.</p>
-      <ol class="spell-protocol"><li>Chain-of-Thought: force step-by-step reasoning</li><li>Self-Consistency: run multiple reasoning paths, majority vote</li><li>Tree-of-Thought: explore branches, prune bad ones</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> SCAFFOLD = BEAM SEARCH on reasoning + ENSEMBLE on answers. They compose.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="anneal" data-trigger="anneal this">
-      <div class="spell-top"><span class="spell-name">ANNEAL</span><span class="spell-trigger" data-copy="Anneal this">"Anneal this"</span></div>
-      <p class="spell-benefit">Start with chaos, systematically cool to find the global best. Escape comfort zones.</p>
-      <ol class="spell-protocol"><li>Start HIGH randomness - explore everything</li><li>Gradually reduce randomness over time</li><li>Early: accept worse options to escape traps. Late: only accept improvements</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> This is how you escape the Local Minimum Trap. Accept short-term worse to find long-term best.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="momentum" data-trigger="check momentum">
-      <div class="spell-top"><span class="spell-name">MOMENTUM</span><span class="spell-trigger" data-copy="Check momentum">"Check momentum"</span></div>
-      <p class="spell-benefit">When something's working, lean harder. The direction compounds.</p>
-      <ol class="spell-protocol"><li>Track direction of recent progress</li><li>Consistent direction = accelerate investment</li><li>Oscillating = something's wrong, investigate</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Don't pivot on one bad week if the trend is good. Momentum carries you through small dips.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="augment" data-trigger="augment the data">
-      <div class="spell-top"><span class="spell-name">AUGMENT</span><span class="spell-trigger" data-copy="Augment the data">"Augment the data"</span></div>
-      <p class="spell-benefit">Limited data? Transform what you have to create 10x more signal.</p>
-      <ol class="spell-protocol"><li>Transform existing inputs (rotate, paraphrase, noise, remix)</li><li>10x your effective dataset without collecting new data</li><li>Augmented data must be REALISTIC - no impossible examples</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Flipped cat = still a cat. Upside-down cat = not realistic. Keep augmentations plausible.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="prune" data-trigger="prune this">
-      <div class="spell-top"><span class="spell-name">PRUNE</span><span class="spell-trigger" data-copy="Prune this">"Prune this"</span></div>
-      <p class="spell-benefit">Surgically remove dead weight. Permanently. 90% can go with less than 1% quality loss.</p>
-      <ol class="spell-protocol"><li>Find what contributes least (near-zero impact)</li><li>Remove it permanently (not just disable - delete)</li><li>Smaller, faster, cheaper. Almost no quality loss</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Lottery ticket hypothesis: every complex system contains a lean version that performs equally well. Find it.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="cross-validate" data-trigger="cross-validate this">
-      <div class="spell-top"><span class="spell-name">CROSS-VALIDATE</span><span class="spell-trigger" data-copy="Cross-validate this">"Cross-validate this"</span></div>
-      <p class="spell-benefit">Test on every fold. No lucky splits. Your true performance has nowhere to hide.</p>
-      <ol class="spell-protocol"><li>Split into K groups. Train on K-1, test on the held-out group</li><li>Rotate so every group gets tested</li><li>Average performance = true capability. Variance = stability</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> High variance across folds = your success depends on luck, not skill.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="gate" data-trigger="gate this">
-      <div class="spell-top"><span class="spell-name">GATE</span><span class="spell-trigger" data-copy="Gate this">"Gate this"</span></div>
-      <p class="spell-benefit">Not everything needs the same processing. Route to specialists. 8x capacity, same cost.</p>
-      <ol class="spell-protocol"><li>Don't send everything through everything</li><li>Build a lightweight router that picks the right specialist</li><li>Premium -> white-glove. Standard -> self-serve</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Mixture of Experts: 8x parameters, same inference cost. Route to the right expert per input.</div>
-    </div>
-
-    <div class="spell-card" data-tier="b" data-name="checkpoint" data-trigger="checkpoint">
-      <div class="spell-top"><span class="spell-name">CHECKPOINT</span><span class="spell-trigger" data-copy="Checkpoint">"Checkpoint"</span></div>
-      <p class="spell-benefit">Save state at every good point. If the next move fails, roll back instantly.</p>
-      <ol class="spell-protocol"><li>Save at every milestone</li><li>Experiment fails? Roll back to last good state</li><li>Never lose more than one step of progress</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Combined with EARLY STOP: checkpoint at best performance, stop when it degrades, load the best save.</div>
-    </div>
-
+  <div class="tabs">
+    <button class="tab on" onclick="go('spells')">Spells</button>
+    <button class="tab" onclick="go('bestiary')">Bestiary</button>
+    <button class="tab" onclick="go('chains')">Chains</button>
+    <button class="tab" onclick="go('install')">Install</button>
+    <button class="tab" onclick="go('intel')">Intel</button>
+    <button class="tab" onclick="go('primer')">How It Works</button>
   </div>
 
-  <!-- C-TIER -->
-  <div class="section-header" data-section="c" id="sec-c">
-    <span class="tier-badge c">C-Tier</span>
-    <h2>Utility</h2>
-    <span class="tier-desc">10 spells</span>
-  </div>
-  <div class="spell-grid" data-tier="c">
-
-    <div class="spell-card" data-tier="c" data-name="temperature" data-trigger="high low zero temp">
-      <div class="spell-top"><span class="spell-name">TEMPERATURE</span><span class="spell-trigger" data-copy="High temp">"High/Low/Zero temp"</span></div>
-      <p class="spell-benefit">Control randomness. High = creative brainstorm. Low = precise execution. Zero = one best answer.</p>
-      <ol class="spell-protocol"><li>High = go wide, diverge, brainstorm</li><li>Low = go narrow, converge, execute</li><li>Zero = deterministic, facts only</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Brainstorm at high temp, narrow to top 3, zero temp for final decision.</div>
+  <!-- SPELLS -->
+  <div class="pane on" id="p-spells">
+    <div class="stats">
+      <div class="st"><div class="n">50</div><div class="l">Spells</div></div>
+      <div class="st"><div class="n">5</div><div class="l">S-Tier</div></div>
+      <div class="st"><div class="n">18</div><div class="l">A-Tier</div></div>
+      <div class="st"><div class="n">16</div><div class="l">B-Tier</div></div>
+      <div class="st"><div class="n">11</div><div class="l">C-Tier</div></div>
     </div>
-
-    <div class="spell-card" data-tier="c" data-name="beam search" data-trigger="beam search">
-      <div class="spell-top"><span class="spell-name">BEAM SEARCH</span><span class="spell-trigger" data-copy="Beam search 3">"Beam search N"</span></div>
-      <p class="spell-benefit">Explore N paths in parallel. Keep the best, kill the weak. Not greedy, not exhaustive.</p>
-      <ol class="spell-protocol"><li>Explore top 3-5 paths simultaneously</li><li>After first milestone, prune weakest</li><li>Double down on survivors. Select winner</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> N=1 is greedy (misses better paths). N=infinity is impossible. Sweet spot: 3-5.</div>
+    <div class="filters">
+      <button class="fbtn on" data-f="all" onclick="ft('all')">All</button>
+      <button class="fbtn" data-f="s" onclick="ft('s')">S-Tier</button>
+      <button class="fbtn" data-f="a" onclick="ft('a')">A-Tier</button>
+      <button class="fbtn" data-f="b" onclick="ft('b')">B-Tier</button>
+      <button class="fbtn" data-f="c" onclick="ft('c')">C-Tier</button>
     </div>
-
-    <div class="spell-card" data-tier="c" data-name="void" data-trigger="void">
-      <div class="spell-top"><span class="spell-name">VOID</span><span class="spell-trigger" data-copy="Void">"Void"</span></div>
-      <p class="spell-benefit">Stop analyzing. Ship it. NOW. The overthinking IS the problem.</p>
-      <ol class="spell-protocol"><li>Stop all analysis</li><li>Act from no-mind</li><li>Ship</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Emergency brake on iteration 4+. The sword moves before the mind thinks. (Musashi)</div>
-    </div>
-
-    <div class="spell-card" data-tier="c" data-name="leverage" data-trigger="what's the leverage">
-      <div class="spell-top"><span class="spell-name">LEVERAGE</span><span class="spell-trigger" data-copy="What's the leverage?">"What's the leverage?"</span></div>
-      <p class="spell-benefit">Find the one action with the highest output per unit effort. Pull THAT lever only.</p>
-      <ol class="spell-protocol"><li>List all possible actions</li><li>Score: output per unit effort</li><li>Highest ratio = the lever. Ignore everything else</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Setting direction for 10 people = higher leverage than doing one task yourself. (Grove)</div>
-    </div>
-
-    <div class="spell-card" data-tier="c" data-name="smaller circles" data-trigger="smaller circles">
-      <div class="spell-top"><span class="spell-name">SMALLER CIRCLES</span><span class="spell-trigger" data-copy="Smaller circles">"Smaller circles"</span></div>
-      <p class="spell-benefit">Find the fractal core - the smallest version that contains the full essence.</p>
-      <ol class="spell-protocol"><li>Find simplest version that captures the FULL dynamic</li><li>Not just 'less' (MVP) - the micro that teaches the macro</li><li>Master the small circle. It contains the large circle</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Compression that preserves the full dynamic. The irreducible core. (Waitzkin)</div>
-    </div>
-
-    <div class="spell-card" data-tier="c" data-name="clip" data-trigger="clip this">
-      <div class="spell-top"><span class="spell-name">CLIP</span><span class="spell-trigger" data-copy="Clip this">"Clip this"</span></div>
-      <p class="spell-benefit">Hard cap on anything that could explode. Boundaries prevent catastrophe.</p>
-      <ol class="spell-protocol"><li>Identify unbounded variables (spend, scope, risk)</li><li>Set hard maximum</li><li>One runaway decision shouldn't bankrupt operations</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> CLIP sets the hard limit. REGULARIZE prevents needing it. Use both.</div>
-    </div>
-
-    <div class="spell-card" data-tier="c" data-name="online" data-trigger="learn online">
-      <div class="spell-top"><span class="spell-name">ONLINE</span><span class="spell-trigger" data-copy="Learn online">"Learn online"</span></div>
-      <p class="spell-benefit">Learn as you work. Don't retrain from scratch - update incrementally.</p>
-      <ol class="spell-protocol"><li>Production feedback improves the system over time</li><li>Replay old successes alongside new data (prevent forgetting)</li><li>Test new versions before deploying</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Keep a 'greatest hits' library. Replay alongside new work to maintain skills.</div>
-    </div>
-
-    <div class="spell-card" data-tier="c" data-name="decay" data-trigger="decay the step size">
-      <div class="spell-top"><span class="spell-name">DECAY</span><span class="spell-trigger" data-copy="Decay the step size">"Decay the step size"</span></div>
-      <p class="spell-benefit">Big moves early, tiny adjustments late. Don't overshoot your target.</p>
-      <ol class="spell-protocol"><li>Start with large steps (fast progress)</li><li>Reduce step size as you approach the goal</li><li>Prevents overshooting the optimal solution</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Too fast forever = oscillate and never converge. Big pivots early, fine-tuning late.</div>
-    </div>
-
-    <div class="spell-card" data-tier="c" data-name="bootstrap" data-trigger="bootstrap this">
-      <div class="spell-top"><span class="spell-name">BOOTSTRAP</span><span class="spell-trigger" data-copy="Bootstrap this">"Bootstrap this"</span></div>
-      <p class="spell-benefit">Don't need more data to measure uncertainty. Resample what you have.</p>
-      <ol class="spell-protocol"><li>Resample from your existing data (with replacement)</li><li>Run analysis on each resample</li><li>Variation across resamples = your uncertainty</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> The Swiss Army knife of statistics. No assumptions needed about the underlying distribution.</div>
-    </div>
-
-    <div class="spell-card" data-tier="c" data-name="early stop" data-trigger="early stop">
-      <div class="spell-top"><span class="spell-name">EARLY STOP</span><span class="spell-trigger" data-copy="Early stop">"Early stop"</span></div>
-      <p class="spell-benefit">More training past the sweet spot = memorizing, not learning. Know when to stop.</p>
-      <ol class="spell-protocol"><li>Monitor validation performance (not training performance)</li><li>When it stops improving, STOP</li><li>Load your best CHECKPOINT. That was the peak.</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Free to implement, prevents overfitting. Patience of 5-10 rounds prevents stopping on a fluke dip.</div>
-    </div>
-
-    <div class="spell-card" data-tier="c" data-name="cold start" data-trigger="cold start protocol">
-      <div class="spell-top"><span class="spell-name">COLD START</span><span class="spell-trigger" data-copy="Cold start protocol">"Cold start protocol"</span></div>
-      <p class="spell-benefit">Zero users, zero data. Bootstrap with rules, transition to data-driven as volume grows.</p>
-      <ol class="spell-protocol"><li>Start with heuristics and expert rules</li><li>Rules generate the first data</li><li>Transition: rules -> data-driven as volume grows</li></ol>
-      <div class="spell-tip"><strong>Pro tip:</strong> Your cold start solution doesn't have to be great. Just good enough to generate the data that feeds the real system.</div>
-    </div>
-
-  </div>
-
-  <!-- COMBAT CHAINS -->
-  <div class="section-header" data-section="chains" id="sec-chains">
-    <span class="tier-badge chains">Chains</span>
-    <h2>Combat Chains</h2>
-    <span class="tier-desc">11 pre-built sequences</span>
-  </div>
-  <div class="spell-grid" data-tier="chains">
-
-    <div class="chain-card" data-name="core chain">
-      <div class="chain-name">Core Chain</div>
-      <div class="chain-use">Any decision. The default thinking sequence.</div>
-      <div class="chain-flow"><span class="chain-spell">LOSS FUNCTION</span><span class="chain-arrow">-></span><span class="chain-spell">BEAM SEARCH</span><span class="chain-arrow">-></span><span class="chain-spell">ABLATE</span><span class="chain-arrow">-></span><span class="chain-spell">RED TEAM</span><span class="chain-arrow">-></span><span class="chain-spell">DISTILL</span><span class="chain-arrow">-></span><span class="chain-spell">VOID</span></div>
-    </div>
-
-    <div class="chain-card" data-name="revenue check">
-      <div class="chain-name">Revenue Check</div>
-      <div class="chain-use">Before investing in any revenue initiative.</div>
-      <div class="chain-flow"><span class="chain-spell">COST OF WRONG</span><span class="chain-arrow">-></span><span class="chain-spell">REWARD</span><span class="chain-arrow">-></span><span class="chain-spell">BANDIT</span><span class="chain-arrow">-></span><span class="chain-spell">CURRICULUM</span></div>
-    </div>
-
-    <div class="chain-card" data-name="system health">
-      <div class="chain-name">System Health</div>
-      <div class="chain-use">Regular diagnostic sweep for production systems.</div>
-      <div class="chain-flow"><span class="chain-spell">DRIFT</span><span class="chain-arrow">-></span><span class="chain-spell">LEAKAGE</span><span class="chain-arrow">-></span><span class="chain-spell">CALIBRATE</span><span class="chain-arrow">-></span><span class="chain-spell">HEDGE</span></div>
-    </div>
-
-    <div class="chain-card" data-name="emergency brake">
-      <div class="chain-name">Emergency Brake</div>
-      <div class="chain-use">Something broke. Stop bleeding, find root cause, recover.</div>
-      <div class="chain-flow"><span class="chain-spell">CHECKPOINT</span><span class="chain-arrow">-></span><span class="chain-spell">BACKPROP</span><span class="chain-arrow">-></span><span class="chain-spell">CLIP</span><span class="chain-arrow">-></span><span class="chain-spell">VOID</span></div>
-    </div>
-
-    <div class="chain-card" data-name="research sprint">
-      <div class="chain-name">Research Sprint</div>
-      <div class="chain-use">Exploring a new domain or problem space.</div>
-      <div class="chain-flow"><span class="chain-spell">LOSS FUNCTION</span><span class="chain-arrow">-></span><span class="chain-spell">CURATE</span><span class="chain-arrow">-></span><span class="chain-spell">BEAM SEARCH</span><span class="chain-arrow">-></span><span class="chain-spell">SCAFFOLD</span><span class="chain-arrow">-></span><span class="chain-spell">ABLATE</span><span class="chain-arrow">-></span><span class="chain-spell">DISTILL</span></div>
-    </div>
-
-    <div class="chain-card" data-name="build sprint">
-      <div class="chain-name">Build Sprint</div>
-      <div class="chain-use">Building something new from scratch.</div>
-      <div class="chain-flow"><span class="chain-spell">FOUNDATION</span><span class="chain-arrow">-></span><span class="chain-spell">LATENT</span><span class="chain-arrow">-></span><span class="chain-spell">ENSEMBLE</span><span class="chain-arrow">-></span><span class="chain-spell">RED TEAM</span><span class="chain-arrow">-></span><span class="chain-spell">ALIGN</span><span class="chain-arrow">-></span><span class="chain-spell">COMPRESS</span></div>
-    </div>
-
-    <div class="chain-card" data-name="new market entry">
-      <div class="chain-name">New Market Entry</div>
-      <div class="chain-use">Entering a new domain with zero data or users.</div>
-      <div class="chain-flow"><span class="chain-spell">COLD START</span><span class="chain-arrow">-></span><span class="chain-spell">TRANSFER</span><span class="chain-arrow">-></span><span class="chain-spell">CURRICULUM</span><span class="chain-arrow">-></span><span class="chain-spell">FOUNDATION</span><span class="chain-arrow">-></span><span class="chain-spell">BANDIT</span></div>
-    </div>
-
-    <div class="chain-card" data-name="system hardening">
-      <div class="chain-name">System Hardening</div>
-      <div class="chain-use">Making a working system bulletproof.</div>
-      <div class="chain-flow"><span class="chain-spell">CROSS-VALIDATE</span><span class="chain-arrow">-></span><span class="chain-spell">ADVERSARIAL</span><span class="chain-arrow">-></span><span class="chain-spell">RED TEAM</span><span class="chain-arrow">-></span><span class="chain-spell">PRUNE</span><span class="chain-arrow">-></span><span class="chain-spell">CHECKPOINT</span></div>
-    </div>
-
-    <div class="chain-card" data-name="scale up">
-      <div class="chain-name">Scale Up</div>
-      <div class="chain-use">Growing from 10 users to 10,000.</div>
-      <div class="chain-flow"><span class="chain-spell">PIPELINE</span><span class="chain-arrow">-></span><span class="chain-spell">COMPRESS</span><span class="chain-arrow">-></span><span class="chain-spell">GATE</span><span class="chain-arrow">-></span><span class="chain-spell">HEDGE</span><span class="chain-arrow">-></span><span class="chain-spell">CHECKPOINT</span><span class="chain-arrow">-></span><span class="chain-spell">LAB vs LIVE</span></div>
-    </div>
-
-    <div class="chain-card" data-name="learning loop">
-      <div class="chain-name">Learning Loop</div>
-      <div class="chain-use">Continuous improvement cycle for agents and systems.</div>
-      <div class="chain-flow"><span class="chain-spell">CALIBRATE</span><span class="chain-arrow">-></span><span class="chain-spell">DRIFT</span><span class="chain-arrow">-></span><span class="chain-spell">AUGMENT</span><span class="chain-arrow">-></span><span class="chain-spell">ONLINE</span><span class="chain-arrow">-></span><span class="chain-spell">EARLY STOP</span><span class="chain-arrow">-></span><span class="chain-spell">CHECKPOINT</span></div>
-    </div>
-
-    <div class="chain-card" data-name="blue team blitz">
-      <div class="chain-name">Blue Team Blitz</div>
-      <div class="chain-use">Aggressively attack an objective until it falls. No pausing, no asking.</div>
-      <div class="chain-flow"><span class="chain-spell">LOSS FUNCTION</span><span class="chain-arrow">-></span><span class="chain-spell">BLUE TEAM</span><span class="chain-arrow">-></span><span class="chain-spell">BEAM SEARCH</span><span class="chain-arrow">-></span><span class="chain-spell">VOID</span><span class="chain-arrow">-></span><span class="chain-spell">ENSEMBLE</span><span class="chain-arrow">-></span><span class="chain-spell">CHECKPOINT</span></div>
-    </div>
-
+    <div class="tier ts" data-t="s"><div class="tier-head"><div class="badge">S</div> S-Tier - Use Constantly</div><div class="sgrid" id="gs"></div></div>
+    <div class="tier ta" data-t="a"><div class="tier-head"><div class="badge">A</div> A-Tier - High Frequency</div><div class="sgrid" id="ga"></div></div>
+    <div class="tier tb" data-t="b"><div class="tier-head"><div class="badge">B</div> B-Tier - Situational</div><div class="sgrid" id="gb"></div></div>
+    <div class="tier tc" data-t="c"><div class="tier-head"><div class="badge">C</div> C-Tier - Utility</div><div class="sgrid" id="gc"></div></div>
   </div>
 
   <!-- BESTIARY -->
-  <div class="section-header" data-section="bestiary" id="sec-bestiary">
-    <span class="tier-badge bestiary">Bestiary</span>
-    <h2>Monster Lookup</h2>
-    <span class="tier-desc">20 monsters</span>
-  </div>
-  <div class="bestiary-grid" data-tier="bestiary">
-
-    <div class="beast-card" data-name="overfitting mimic"><div class="beast-top"><span class="beast-name">Overfitting Mimic</span><span class="beast-danger">4/5</span></div><p class="beast-problem">Works on known examples, fails on new ones</p><div class="beast-counters"><span class="beast-counter">REGULARIZE</span><span class="beast-counter">AUGMENT</span><span class="beast-counter">EARLY STOP</span><span class="beast-counter">CROSS-VALIDATE</span></div></div>
-
-    <div class="beast-card" data-name="vanishing gradient wraith"><div class="beast-top"><span class="beast-name">Vanishing Gradient Wraith</span><span class="beast-danger">3/5</span></div><p class="beast-problem">Deep system stops learning, signal dies</p><div class="beast-counters"><span class="beast-counter">SCAFFOLD</span><span class="beast-counter">MOMENTUM</span><span class="beast-counter">CHECKPOINT</span></div></div>
-
-    <div class="beast-card" data-name="cold start dragon"><div class="beast-top"><span class="beast-name">Cold Start Dragon</span><span class="beast-danger">5/5</span></div><p class="beast-problem">No data, no users, no momentum</p><div class="beast-counters"><span class="beast-counter">COLD START</span><span class="beast-counter">FOUNDATION</span><span class="beast-counter">BOOTSTRAP</span><span class="beast-counter">TRANSFER</span></div></div>
-
-    <div class="beast-card" data-name="dimensionality hydra"><div class="beast-top"><span class="beast-name">Dimensionality Hydra</span><span class="beast-danger">4/5</span></div><p class="beast-problem">More features makes it WORSE</p><div class="beast-counters"><span class="beast-counter">ABLATE</span><span class="beast-counter">EMBED</span><span class="beast-counter">PRUNE</span><span class="beast-counter">FEATURE ENGINEER</span></div></div>
-
-    <div class="beast-card" data-name="catastrophic forgetting lich"><div class="beast-top"><span class="beast-name">Catastrophic Forgetting Lich</span><span class="beast-danger">4/5</span></div><p class="beast-problem">Learning new skills destroys old ones</p><div class="beast-counters"><span class="beast-counter">ONLINE</span><span class="beast-counter">CHECKPOINT</span><span class="beast-counter">AUGMENT</span></div></div>
-
-    <div class="beast-card" data-name="exploding gradient elemental"><div class="beast-top"><span class="beast-name">Exploding Gradient Elemental</span><span class="beast-danger">3/5</span></div><p class="beast-problem">Numbers grow without bound, system self-destructs</p><div class="beast-counters"><span class="beast-counter">CLIP</span><span class="beast-counter">DECAY</span><span class="beast-counter">REGULARIZE</span><span class="beast-counter">CHECKPOINT</span></div></div>
-
-    <div class="beast-card" data-name="hallucination phantom"><div class="beast-top"><span class="beast-name">Hallucination Phantom</span><span class="beast-danger">5/5</span></div><p class="beast-problem">Confidently generates plausible nonsense</p><div class="beast-counters"><span class="beast-counter">CALIBRATE</span><span class="beast-counter">RED TEAM</span><span class="beast-counter">ADVERSARIAL</span></div></div>
-
-    <div class="beast-card" data-name="technical debt hydra"><div class="beast-top"><span class="beast-name">Technical Debt Hydra</span><span class="beast-danger">4/5</span></div><p class="beast-problem">Every fix creates two new bugs</p><div class="beast-counters"><span class="beast-counter">ABLATE</span><span class="beast-counter">BACKPROP</span><span class="beast-counter">PRUNE</span><span class="beast-counter">PIPELINE</span></div></div>
-
-    <div class="beast-card" data-name="local minimum trap"><div class="beast-top"><span class="beast-name">Local Minimum Trap</span><span class="beast-danger">3/5</span></div><p class="beast-problem">'Good enough' plateau, real best requires getting worse first</p><div class="beast-counters"><span class="beast-counter">ANNEAL</span><span class="beast-counter">ENSEMBLE</span><span class="beast-counter">BEAM SEARCH</span></div></div>
-
-    <div class="beast-card" data-name="distribution shift shapeshifter"><div class="beast-top"><span class="beast-name">Distribution Shift Shapeshifter</span><span class="beast-danger">5/5</span></div><p class="beast-problem">World changed, model didn't notice</p><div class="beast-counters"><span class="beast-counter">DRIFT</span><span class="beast-counter">CALIBRATE</span><span class="beast-counter">ONLINE</span><span class="beast-counter">LAB vs LIVE</span></div></div>
-
-    <div class="beast-card" data-name="data poisoning assassin"><div class="beast-top"><span class="beast-name">Data Poisoning Assassin</span><span class="beast-danger">4/5</span></div><p class="beast-problem">Corrupted inputs silently skew everything</p><div class="beast-counters"><span class="beast-counter">CURATE</span><span class="beast-counter">LEAKAGE</span><span class="beast-counter">RED TEAM</span><span class="beast-counter">ADVERSARIAL</span></div></div>
-
-    <div class="beast-card" data-name="scaling wall titan"><div class="beast-top"><span class="beast-name">Scaling Wall Titan</span><span class="beast-danger">5/5</span></div><p class="beast-problem">Works at 10 users, explodes at 10,000</p><div class="beast-counters"><span class="beast-counter">COMPRESS</span><span class="beast-counter">PIPELINE</span><span class="beast-counter">HEDGE</span><span class="beast-counter">GATE</span></div></div>
-
-    <div class="beast-card" data-name="feature creep slime"><div class="beast-top"><span class="beast-name">Feature Creep Slime</span><span class="beast-danger">3/5</span></div><p class="beast-problem">'Just one more feature' until nothing ships</p><div class="beast-counters"><span class="beast-counter">ABLATE</span><span class="beast-counter">LOSS FUNCTION</span><span class="beast-counter">SMALLER CIRCLES</span><span class="beast-counter">VOID</span></div></div>
-
-    <div class="beast-card" data-name="latency vampire"><div class="beast-top"><span class="beast-name">Latency Vampire</span><span class="beast-danger">3/5</span></div><p class="beast-problem">Death by a thousand milliseconds</p><div class="beast-counters"><span class="beast-counter">COMPRESS</span><span class="beast-counter">PIPELINE</span><span class="beast-counter">PRUNE</span><span class="beast-counter">GATE</span></div></div>
-
-    <div class="beast-card" data-name="survivorship bias ghost"><div class="beast-top"><span class="beast-name">Survivorship Bias Ghost</span><span class="beast-danger">4/5</span></div><p class="beast-problem">Studying successes but not failures</p><div class="beast-counters"><span class="beast-counter">RED TEAM</span><span class="beast-counter">COST OF WRONG</span><span class="beast-counter">CALIBRATE</span></div></div>
-
-    <div class="beast-card" data-name="goodhart's cobra"><div class="beast-top"><span class="beast-name">Goodhart's Cobra</span><span class="beast-danger">5/5</span></div><p class="beast-problem">Metric goes up, actual outcome goes down</p><div class="beast-counters"><span class="beast-counter">REWARD</span><span class="beast-counter">LOSS FUNCTION</span><span class="beast-counter">ALIGN</span><span class="beast-counter">RED TEAM</span></div></div>
-
-    <div class="beast-card" data-name="sunk cost zombie"><div class="beast-top"><span class="beast-name">Sunk Cost Zombie</span><span class="beast-danger">3/5</span></div><p class="beast-problem">Dead project keeps walking because of past investment</p><div class="beast-counters"><span class="beast-counter">COST OF WRONG</span><span class="beast-counter">BACKPROP</span><span class="beast-counter">VOID</span></div></div>
-
-    <div class="beast-card" data-name="premature optimization demon"><div class="beast-top"><span class="beast-name">Premature Optimization Demon</span><span class="beast-danger">3/5</span></div><p class="beast-problem">Perfecting things that might be deleted tomorrow</p><div class="beast-counters"><span class="beast-counter">LOSS FUNCTION</span><span class="beast-counter">SMALLER CIRCLES</span><span class="beast-counter">FOUNDATION</span></div></div>
-
-    <div class="beast-card" data-name="mode collapse worm"><div class="beast-top"><span class="beast-name">Mode Collapse Worm</span><span class="beast-danger">4/5</span></div><p class="beast-problem">Every output looks the same regardless of input</p><div class="beast-counters"><span class="beast-counter">MODE LOCK</span><span class="beast-counter">ANNEAL</span><span class="beast-counter">TEMPERATURE</span><span class="beast-counter">AUGMENT</span></div></div>
-
-    <div class="beast-card" data-name="black box oracle"><div class="beast-top"><span class="beast-name">Black Box Oracle</span><span class="beast-danger">3/5</span></div><p class="beast-problem">Accurate predictions, zero explainability</p><div class="beast-counters"><span class="beast-counter">ATTENTION</span><span class="beast-counter">LATENT</span><span class="beast-counter">SCAFFOLD</span><span class="beast-counter">DISTILL</span></div></div>
-
+  <div class="pane" id="p-bestiary">
+    <div class="best-section">
+      <h2>The Bestiary</h2>
+      <div class="best-sub">Describe your problem. The Bestiary will diagnose the monster and prescribe the spells.</div>
+      <div class="diag-examples" id="diag-ex">
+        <span class="diag-ex-btn" onclick="exDiag(this)">We ship features but nothing moves the needle</span>
+        <span class="diag-ex-btn" onclick="exDiag(this)">System works in testing but breaks in production</span>
+        <span class="diag-ex-btn" onclick="exDiag(this)">Team is stuck and can't make progress</span>
+        <span class="diag-ex-btn" onclick="exDiag(this)">We keep fixing bugs but more appear</span>
+        <span class="diag-ex-btn" onclick="exDiag(this)">AI outputs are confident but wrong</span>
+      </div>
+      <textarea class="diag-input" id="diag-in" placeholder="What's broken? Describe the symptoms..."></textarea>
+      <div class="diag-actions">
+        <button class="diag-btn" id="diag-go" onclick="diagnose()"><span class="mm-spinner"></span> Diagnose</button>
+        <button class="diag-btn diag-browse" id="diag-browse" onclick="toggleBrowse()">Browse All Monsters</button>
+      </div>
+      <div class="diag-results" id="diag-out">
+        <div class="diag-empty">Describe what's broken, or click an example above.<br>The Bestiary will find the monsters lurking in your problem.</div>
+      </div>
+    </div>
   </div>
 
+  <!-- CHAINS -->
+  <div class="pane" id="p-chains">
+    <div class="ch-section">
+      <h2>Combat Chains</h2>
+      <div class="ch-sub">Pre-built spell sequences. Click any spell in the chain to jump to its definition.</div>
+      <div class="ch-grid" id="cgrid"></div>
+    </div>
+  </div>
+
+  <!-- INSTALL -->
+  <div class="pane" id="p-install">
+    <div class="install-section">
+      <h2>Install Into Any System</h2>
+      <div class="install-sub">Copy these into any LLM's system prompt, project instructions, or CLAUDE.md. Instant spell casting.</div>
+      <div class="install-options">
+        <div class="install-card sel" onclick="setInstall('full')">
+          <h3>Full Install</h3>
+          <p>All 50 spells with casting protocols, chains, and bestiary lookups.</p>
+          <div class="eff">100% effectiveness</div>
+        </div>
+        <div class="install-card" onclick="setInstall('core')">
+          <h3>Core Spells Only</h3>
+          <p>S-Tier + A-Tier spells. The 22 you'll use 80% of the time.</p>
+          <div class="eff">80% effectiveness - fits smaller context windows</div>
+        </div>
+        <div class="install-card" onclick="setInstall('triggers')">
+          <h3>Trigger List</h3>
+          <p>Just spell names and one-line descriptions. Minimal footprint.</p>
+          <div class="eff">70% effectiveness - LLM fills in the gaps</div>
+        </div>
+      </div>
+      <div id="install-output"></div>
+    </div>
+  </div>
+
+  <!-- INTEL -->
+  <div class="pane" id="p-intel">
+    <div class="primer"><div class="prim-box">
+      <h2 style="color:#ff4444;">The Bad News</h2>
+      <div style="color:#ff8877;font-size:0.85rem;margin-bottom:16px;font-style:italic;">Why this spell book exists. Why you need to move NOW.</div>
+
+      <div style="background:rgba(255,68,68,0.08);border:1px solid rgba(255,68,68,0.25);border-radius:12px;padding:20px;margin-bottom:20px;">
+        <h3 style="color:#ff8877;margin:0 0 12px;">Claude Turned $1,000 Into $14,000 on Polymarket in 48 Hours</h3>
+        <p>March 2026. A solo developer deployed a 274-agent AI trading terminal on Polymarket (a prediction market). The system used an <strong>ensemble of three frontier LLMs</strong> — GPT-4o (40% weight), Claude 3.5 Sonnet (35%), and Gemini 1.5 Pro (25%) — making probabilistic bets on real-world events.</p>
+        <p>The result: <strong>$1,000 → $14,000 in 48 hours.</strong> A 1,300% return. No human intervention after deployment.</p>
+      </div>
+
+      <h3 style="color:#d4a574;">How It Works — The Architecture</h3>
+      <p><strong>Ensemble Forecasting:</strong> Each LLM independently generates a probability estimate for market outcomes. These are combined using weighted averaging (GPT-4o 40%, Claude 35%, Gemini 25%) to produce a final probability. This is exactly how ensemble methods work in ML — multiple weak learners combining into a strong one. <em>See: ENSEMBLE spell.</em></p>
+
+      <p><strong>Fractional Kelly Criterion:</strong> The system uses Kelly sizing with 7 multipliers to determine bet size. Kelly criterion maximizes long-run growth rate by betting proportional to edge. The fractional variant (typically 0.25x–0.5x Kelly) reduces variance at the cost of some expected return. The 7 multipliers include: edge size, confidence level, market liquidity, time to resolution, correlation with existing positions, drawdown limits, and portfolio concentration.</p>
+
+      <p><strong>Bayesian Probability Updates:</strong> As new information arrives, the system updates its probability estimates using Bayes' theorem — prior belief × new evidence = updated belief. Each LLM re-evaluates, and the ensemble re-weights. This is continuous learning in production. <em>See: DRIFT spell.</em></p>
+
+      <p><strong>Risk Management:</strong> 15+ automated risk checks before any trade executes. Includes position sizing limits, correlation checks, drawdown circuit breakers, and liquidity validation. The system has 4 execution strategies it selects from based on market conditions.</p>
+
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:20px;margin:20px 0;">
+        <h3 style="color:#d4a574;margin:0 0 12px;">The Spells It's Casting</h3>
+        <p>This trading bot is literally casting spells from this book:</p>
+        <p><strong>ENSEMBLE</strong> — 3 LLMs weighted-averaging predictions.<br>
+        <strong>DRIFT</strong> — Bayesian updates when reality shifts from priors.<br>
+        <strong>RED TEAM</strong> — 15 risk checks adversarially testing every trade.<br>
+        <strong>LOSS FUNCTION</strong> — Kelly criterion defining what "winning" means mathematically.<br>
+        <strong>TEMPERATURE</strong> — Balancing exploration (new markets) vs exploitation (known edges).<br>
+        <strong>REGULARIZE</strong> — Position limits preventing overfit to any single bet.</p>
+        <p style="color:#ff8877;font-weight:bold;margin-top:16px;">The future isn't humans using AI tools. It's AI systems using AI reasoning patterns autonomously. The Spell Book is your operating system for that world.</p>
+      </div>
+
+      <h3 style="color:#d4a574;">Citations & Sources</h3>
+      <p style="font-size:0.85rem;color:#999;">
+        <strong>Primary source:</strong> Polymarket AI Trading Bot — open-source repository (GitHub, March 2026). 274-agent terminal architecture with ensemble LLM forecasting.<br>
+        <strong>Kelly Criterion:</strong> Kelly, J.L. (1956). "A New Interpretation of Information Rate." Bell System Technical Journal. Extended by Thorp (2006) for fractional Kelly with multiple simultaneous positions.<br>
+        <strong>Ensemble Methods:</strong> Dietterich, T.G. (2000). "Ensemble Methods in Machine Learning." Multiple Classifier Systems. Weighted averaging as implemented: GPT-4o 40%, Claude 3.5 Sonnet 35%, Gemini 1.5 Pro 25%.<br>
+        <strong>Bayesian Updating:</strong> Jaynes, E.T. (2003). "Probability Theory: The Logic of Science." Prior × Likelihood = Posterior, applied continuously to market probability estimates.<br>
+        <strong>Prediction Markets:</strong> Arrow, K.J. et al. (2008). "The Promise of Prediction Markets." Science. Polymarket as the execution venue for AI-generated forecasts.
+      </p>
+    </div></div>
+  </div>
+
+  <!-- PRIMER -->
+  <div class="pane" id="p-primer">
+    <div class="primer"><div class="prim-box">
+      <h2>How This Works</h2>
+      <p><strong>Spells</strong> are single-word triggers that activate complete reasoning frameworks. Say "SWOT this" and your agent runs a three-pass strategic analysis. One word, full framework.</p>
+      <p><strong>Monsters</strong> are problems you'll hit. Each one tells you what's wrong and which spell fixes it. Counter-spell tags are clickable - they jump to the spell definition.</p>
+      <p><strong>Chains</strong> are pre-built spell sequences for common situations. Every spell in the chain is clickable.</p>
+      <p><strong>Install</strong> lets you copy spell definitions into any LLM system. Full install = 100% casting accuracy. Trigger list = 70% (the LLM already knows SWOT, but not YOUR 3-pass protocol).</p>
+      <p><strong>The key:</strong> These aren't technical jargon. "Loss function" = define what you're optimizing. "Backprop" = trace failure to root cause. "Temperature" = how random should your thinking be? You already use these patterns. Now they have names.</p>
+      <div class="prim-grid">
+        <div class="pc"><span class="pi">&#x2728;</span><h3>50 Spells</h3><p>From 49 AI/ML books. Each one a complete thinking pattern.</p></div>
+        <div class="pc"><span class="pi">&#x1F480;</span><h3>20 Monsters</h3><p>Problems you'll face. Click counter-spells to learn them.</p></div>
+        <div class="pc"><span class="pi">&#x26D3;</span><h3>10 Chains</h3><p>Spell combos. Click any spell to jump to it.</p></div>
+        <div class="pc"><span class="pi">&#x1F4E6;</span><h3>Install</h3><p>Copy into any LLM. Instant spell casting anywhere.</p></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="footer">The Spell Book - Dacia Ventures - 50 Spells from 49 Books</div>
 </div>
 
-<div class="footer">
-  The Spell Book - PHSFRS - 49 Spells from 49 AI/ML Books
+<!-- Spell Preview Overlay -->
+<div class="sp-overlay" id="sp-overlay" onclick="if(event.target===this)closePreview()">
+  <div class="sp-card" id="sp-card"></div>
 </div>
-
-<div class="toast" id="toast">Copied!</div>
 
 <script>
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
+const S=[
+// ===== S-TIER =====
+{t:"s",name:"SWOT x3",trigger:"SWOT this",
+ b:"Expose every hidden flaw in your plan. Three passes, each deeper than the last.",
+ how:"1. Run full SWOT\n2. Feed round 1 into round 2 - challenge assumptions\n3. Synthesize all three into final plan with confidence %",
+ g:"Three scout runs in SC2 - first sees army, second catches tech, third finds the hidden base.",
+ pro:"Each round is a weak learner. The compounding across three is the whole point - don't skip rounds.",
+ src:"Strategic planning + ensemble learning"},
+{t:"s",name:"RED TEAM",trigger:"Red team this",
+ b:"Destroy your own plan before the market does. Find every way it can fail.",
+ how:"1. Take your plan as-is\n2. Switch sides - become the attacker\n3. List every failure mode, then revise to survive them all",
+ g:"GAN training - your plan is the Generator, you become the Discriminator. Done when neither side can improve.",
+ pro:"Attack the WHOLE plan, not just obvious weak points. Quality opposition > quantity of iterations.",
+ src:"Adversarial training (Goodfellow, Langr/Bok)"},
+{t:"s",name:"REVERSE RED TEAM",trigger:"Reverse red team this",
+ b:"Assume the attack already happened. Work backward from the wreckage to find what you missed.",
+ how:"1. Start from the worst outcome (competitor won, system failed, you lost)\n2. Assume it ALREADY happened — this is not hypothetical\n3. Trace backward: what decisions led here? What warnings did you ignore?\n4. List the 3-5 signals you would have seen if you were paying attention\n5. Check: are any of those signals present RIGHT NOW?",
+ g:"SC2 replay from the loss screen. You already lost. Now rewind — where was the moment you could have scouted, expanded, or reacted? The loss is the teacher.",
+ pro:"Red Team attacks the future. Reverse Red Team autopsies the future as if it already failed. Pre-mortem + hindsight bias weaponized. Klein's research: pre-mortems increase ability to identify reasons for failure by 30%.",
+ src:"Pre-mortem (Gary Klein) + Adversarial Training (Goodfellow) + Thinking in Bets (Annie Duke)"},
+{t:"s",name:"DRIFT",trigger:"Check for drift",
+ b:"Catch when the world moved but your strategy didn't. The silent killer.",
+ how:"1. Compare current reality against your assumptions\n2. Check: inputs changed? Outcomes changed? Rules changed?\n3. If yes - retrain, don't patch",
+ g:"Meta shifts in competitive games. Your S-tier build is now C-tier because the patch changed unit stats.",
+ pro:"Concept drift is deadliest - same inputs, different outcomes. Monitor recent windows, not lifetime averages.",
+ src:"Distribution Shift (Huyen)"},
+{t:"s",name:"COST OF WRONG",trigger:"What's the cost of wrong?",
+ b:"Know which mistake will bankrupt you, then protect against THAT one.",
+ how:"1. Missing an opportunity vs wasting resources - which costs more?\n2. Tune your threshold toward catching the expensive mistake\n3. Accept more of the cheap error to prevent the fatal one",
+ g:"Slay the Spire - blocking when you should attack (wasted turn) vs attacking when you should block (dead).",
+ pro:"The threshold is a BUSINESS decision, not a technical one. Medical: catch all cancers. Spam: block all spam.",
+ src:"Asymmetric Error Costs (Huyen)"},
 
-// SEARCH
-const searchInput = $('#search');
-const allCards = $$('.spell-card, .chain-card, .beast-card');
-const allSections = $$('.section-header');
+// ===== A-TIER =====
+{t:"a",name:"ABLATE",trigger:"Ablate this",
+ b:"Find what's actually critical by removing things one at a time.",
+ how:"1. List every component\n2. Remove one - what breaks?\n3. Breaks badly = critical. Nothing changes = cut it",
+ g:"Unequipping RPG items one by one. That random ring was giving +30% crit the whole time.",
+ pro:"Most dangerous: components that SEEM removable but cause cascade failures downstream.",
+ src:"Ablation studies (Goodfellow, Huyen)"},
+{t:"a",name:"DISTILL",trigger:"Distill this",
+ b:"Compress anything to 2 sentences. If you can't, you don't understand it yet.",
+ how:"1. Take the full complex thing\n2. Compress to 2 sentences retaining 90% value\n3. That becomes the operating directive",
+ g:"200-page strategy guide to a Post-it note build order. Can't play from the Post-it? Don't know the strat.",
+ pro:"Preserve confidence levels, not just decisions. 'We're 60% sure' beats 'Do X.'",
+ src:"Knowledge distillation (Alammar, Iusztin)"},
+{t:"a",name:"LOSS FUNCTION",trigger:"What's the loss function?",
+ b:"Define exactly what you're optimizing BEFORE you start solving anything.",
+ how:"1. State the metric in one sentence\n2. If you can't state it, you don't understand the problem\n3. Every decision optimizes against this metric",
+ g:"Am I pushing damage, surviving, or controlling map? Pick one. Everything follows.",
+ pro:"'Maximize revenue' vs 'maximize profit' vs 'maximize LTV' - same system, completely different behavior.",
+ src:"All ML (Geron, Goodfellow, Bishop)"},
+{t:"a",name:"CURRICULUM",trigger:"Curriculum this",
+ b:"Learn in order: easy then hard. The sequence IS the shortcut.",
+ how:"1. Start easy - build confidence and fundamentals\n2. Medium once easy is mastered\n3. Hard only after medium clicks",
+ g:"Tutorial -> Easy -> Normal -> Hard. Dropping a new player into Inferno = they die and learn nothing.",
+ pro:"Bengio proved: ordered training converges FASTER than random. The ordering IS the optimization.",
+ src:"Curriculum Learning (Bengio, Huyen)"},
+{t:"a",name:"REWARD",trigger:"Check the reward",
+ b:"Your system optimizes for whatever you reward. Get the reward wrong, get gamed.",
+ how:"1. Define what 'good output' looks like - be specific\n2. Shape: +quality, +speed, -cost\n3. If agents start gaming it, the reward is wrong (Goodhart's Law)",
+ g:"Reward kills instead of objectives, your team chases kills and loses.",
+ pro:"'Ticket complete' doesn't mean 'valuable output.' Shape for actual value.",
+ src:"RL Reward Shaping (Sutton & Barto)"},
+{t:"a",name:"BANDIT",trigger:"Run a bandit",
+ b:"70% on what works, 30% on experiments. Adjust dynamically as evidence arrives.",
+ how:"1. Split resources: proven winners vs experiments\n2. As evidence comes in, shift allocation\n3. Winners get more. Losers get cut. Real-time.",
+ g:"Slot machines - test a few, pour coins into the one that pays. Always keep coins for new machines.",
+ pro:"Thompson Sampling: the less you know about an option, the more you explore it. Confidence = exploitation.",
+ src:"Multi-Armed Bandit / Thompson Sampling"},
+{t:"a",name:"TRANSFER",trigger:"Transfer from",
+ b:"Already solved something similar? Clone 80%, customize 20%. Skip the cold start.",
+ how:"1. Take reasoning/process from Domain A\n2. Apply to Domain B - 80% reuse, 20% customize\n3. Months collapse to weeks",
+ g:"Learning one fighting game makes the next easier. Fundamentals transfer - customize for characters.",
+ pro:"Deeper layers transfer better. Industry knowledge transfers; product positioning needs customization.",
+ src:"Transfer Learning (Huyen, Goodfellow)"},
+{t:"a",name:"CALIBRATE",trigger:"Calibrate this",
+ b:"Is your system's confidence actually matched to reality? Overconfidence kills.",
+ how:"1. Says 90% confident - is it right 90% of the time?\n2. Track actual hit rate vs stated confidence\n3. An agent that says 'I'm not sure' is more valuable than one always at 95%",
+ g:"DPS meter says 10K but boss HP barely moves. Trust the boss HP, not the display.",
+ pro:"If it claims 95% but hits 70%, discount all future claims by 25%.",
+ src:"Uncertainty Quantification (Bishop)"},
+{t:"a",name:"ATTENTION",trigger:"What deserves attention?",
+ b:"Not all signals are equal. Weight by relevance, ignore the noise.",
+ how:"1. Don't process all inputs equally\n2. Identify which signals actually matter\n3. Multi-head: check multiple hypotheses simultaneously",
+ g:"Pro RTS players cycle minimap, resources, supply, army in rapid sweeps. Each 'head' watches a different thing.",
+ pro:"Query = what am I deciding? Keys = all info. Attention score = which keys matter for this query.",
+ src:"Attention Mechanism (Vaswani, Alammar)"},
+{t:"a",name:"FOUNDATION",trigger:"Foundation first",
+ b:"Use existing platforms before building custom. Use -> Prompt -> Fine-tune -> Build.",
+ how:"1. Try existing tools as-is first\n2. Customize/prompt second\n3. Build custom ONLY when nothing exists",
+ g:"Don't craft from scratch when the shop sells it. Buy gear, enchant it, craft only when the shop fails you.",
+ pro:"80% solved by prompting. 15% by fine-tuning. 5% actually need custom.",
+ src:"AI Engineering (Huyen)"},
+{t:"a",name:"LEAKAGE",trigger:"Check for leakage",
+ b:"If your results seem too good, your test is contaminated. All metrics are lies.",
+ how:"1. Is training data leaking into test data?\n2. Temporal leakage is sneakiest - using future to predict past\n3. 'Too good to be true' = investigate leakage FIRST",
+ g:"Studying the answer key before the exam. A+ grade, zero knowledge.",
+ pro:"Segregate ruthlessly. Temporal splits for anything time-based.",
+ src:"Data Leakage (Huyen, Iusztin)"},
+{t:"a",name:"CURATE",trigger:"Curate the inputs",
+ b:"10K clean inputs beat 1M noisy ones. Quality over quantity, always.",
+ how:"1. Filter: remove garbage (rule-based first)\n2. Deduplicate: copies cause overfitting\n3. Spot-check: manually verify a sample",
+ g:"Slay the Spire deck-building. REMOVING cards is as important as adding them. 15 perfect > 35 mediocre.",
+ pro:"One great ticket beats five vague ones. Curate your inputs.",
+ src:"Data Curation (Iusztin Ch5)"},
+{t:"a",name:"LATENT",trigger:"Find the latent variables",
+ b:"Find the 5-10 hidden variables that drive 90% of visible behavior.",
+ how:"1. Don't operate on surface symptoms\n2. Find the lower-dimensional controls underneath\n3. Those variables ARE the control panel",
+ g:"RTS fog of war. Minimap shows everything you need - army position, resource count, supply. Those are the latent variables.",
+ pro:"Customers aren't 1000 data points. They're 5-10 factors: price sensitivity, loyalty, frequency.",
+ src:"Representation Learning (Foster)"},
+{t:"a",name:"ALIGN",trigger:"Align this",
+ b:"Your system is capable but unhelpful? That's an alignment problem, not a capability one.",
+ how:"1. Gap between 'technically works' and 'actually useful' = alignment gap\n2. Fix with preference data - show good vs bad examples\n3. Competent but useless = wrong alignment, not missing ability",
+ g:"RTS unit AI: units CAN fight but default to 'hold position'. Capability is there. Behavior setting is wrong.",
+ pro:"Most agent problems are alignment, not capability. Fix with examples in instructions, not more power.",
+ src:"RLHF/DPO (Alammar, Iusztin)"},
+{t:"a",name:"EMBED",trigger:"Embed this",
+ b:"Turn complex things into comparable numbers. Now you can search, compare, and match anything.",
+ how:"1. Convert anything (people, products, text) into number arrays\n2. Similar things = close numbers. Different = far apart\n3. Search/compare/cluster becomes trivial",
+ g:"RPG character stats. Complex character reduced to STR/DEX/INT. Now you can compare builds instantly.",
+ pro:"King - Man + Woman = Queen. The vector space captures RELATIONSHIPS, not just labels.",
+ src:"Embeddings (Alammar, Goodfellow)"},
+{t:"a",name:"ADVERSARIAL",trigger:"Adversarial test this",
+ b:"Test with hostile inputs designed to break you. Find exploits before your enemies do.",
+ how:"1. Don't test with normal inputs - test with HOSTILE ones\n2. Tiny changes that flip outputs = vulnerability found\n3. Find them before competitors/users do",
+ g:"Exploit hunting before a tournament. Find the broken combo. Choose to patch or use it.",
+ pro:"Adding invisible noise can flip 99.9% panda to 99.9% gibbon. Your confident predictions sit on razor edges.",
+ src:"Adversarial Examples (Goodfellow)"},
+{t:"a",name:"PIPELINE",trigger:"Pipeline this",
+ b:"Chain stages where each feeds the next. Bottleneck stage = optimize THAT one.",
+ how:"1. Break complex process into sequential stages\n2. Each stage: one job, clear input/output\n3. Find the bottleneck stage - optimize only that (Goldratt)",
+ g:"Factorio production lines. Ore -> smelter -> plate -> assembler. Upgrade the bottleneck machine, not random ones.",
+ pro:"You can swap any stage independently. New model? Swap it. Better filter? Drop it in.",
+ src:"ML Pipeline (Iusztin, Goldratt)"},
+{t:"a",name:"FEATURE ENGINEER",trigger:"Engineer the features",
+ b:"The right inputs matter more than the right model. Show garbage, get garbage.",
+ how:"1. Raw data is rarely ready - transform into informative signals\n2. Domain knowledge beats fancy algorithms\n3. If the signal isn't in your features, no model finds it",
+ g:"SC2 hotkey setup. Rebinding keys improves play more than APM practice. Interface = features.",
+ pro:"Feature engineering won more Kaggle competitions than model architecture.",
+ src:"Feature Engineering (Geron, Huyen)"},
 
-searchInput.addEventListener('input', () => {
-  const q = searchInput.value.toLowerCase().trim();
-  if (!q) { allCards.forEach(c => c.classList.remove('hidden')); allSections.forEach(s => s.style.display = ''); return; }
+// ===== B-TIER =====
+{t:"b",name:"ENSEMBLE",trigger:"Ensemble this",
+ b:"Three independent solutions fused into one. The errors cancel out.",
+ how:"1. Generate 3 independent approaches (no cross-contamination)\n2. Evaluate each on your metric\n3. Fuse best elements",
+ g:"Run 3 builds in RTS simultaneously. Scouting cost is tiny vs knowing which build wins.",
+ pro:"Independence is critical. Same logic = same errors. Different angles = different errors = they cancel.",
+ src:"Ensemble methods (Geron, Bishop)"},
+{t:"b",name:"REGULARIZE",trigger:"Regularize this",
+ b:"Does it work in 3 different scenarios? If not, simplify until it generalizes.",
+ how:"1. Test across 3+ different scenarios\n2. If it only works for one case, it's overfit\n3. Add constraints. Simplify. Prefer flexible over specialized",
+ g:"Build that only beats Terran. Switch to Zerg, it collapses. A regularized build adapts to all matchups.",
+ pro:"L1 deletes useless things. L2 moderates everything. Dropout forces redundancy.",
+ src:"Regularization (Bishop, Murphy)"},
+{t:"b",name:"BACKPROP",trigger:"Backprop this failure",
+ b:"Trace any failure backward through the decision chain to the actual root cause.",
+ how:"1. Start at the failure\n2. Trace backward - at each node: did this help or hurt?\n3. Biggest error contribution = root cause. Fix THAT, not symptoms",
+ g:"Replay analysis. Don't look at the lost teamfight. Rewind to bad positioning. Rewind to the objective call. Fix THAT.",
+ pro:"Bad output -> wrong agent -> unclear ticket -> rushed dispatch -> one bad instruction line. Fix the line.",
+ src:"Backpropagation (Goodfellow)"},
+{t:"b",name:"HEDGE",trigger:"Hedge this",
+ b:"No single point of failure. If one thing dies, the system survives.",
+ how:"1. Identify irreplaceable components\n2. Build backup paths for each\n3. Test: randomly remove one component. Does it survive?",
+ g:"Never all-in on one unit type. Mass marines get stormed. Mixed army survives more scenarios.",
+ pro:"Dropout: randomly disable 50% of neurons, forcing every neuron to be useful. Apply to your stack.",
+ src:"Dropout / Anti-Fragility (Srivastava)"},
+{t:"b",name:"ACTIVE",trigger:"Active learn this",
+ b:"Ask the most informative questions first. 2-10x more signal per question.",
+ how:"1. Don't sample randomly - target the most uncertain cases\n2. Boundary cases teach 20x more than obvious ones\n3. Each question maximizes information gained",
+ g:"Baldur's Gate: loot the glowing containers first. Query the uncertain samples, skip the obvious.",
+ pro:"Find the 50 people at the boundary of buying vs not. They teach more than 500 confirmed fans.",
+ src:"Active Learning / Query Strategies"},
+{t:"b",name:"LAB vs LIVE",trigger:"Lab or live?",
+ b:"Lab metrics lie. Test in actual production conditions or you'll be surprised.",
+ how:"1. Lab: clean data, infinite time, controlled conditions\n2. Production: noise, latency, edge cases, real users\n3. Build canary deployments (5% real traffic) to bridge the gap",
+ g:"Training dummy DPS = 50K. Raid boss DPS = 15K. The dummy doesn't fight back.",
+ pro:"Shadow mode: run new system alongside old, compare results before switching.",
+ src:"Research vs Production (Huyen)"},
+{t:"b",name:"COMPRESS",trigger:"Compress this",
+ b:"Same quality at a fraction of the cost. Cut waste, not capability.",
+ how:"1. Reduce precision where it doesn't matter (quantize)\n2. Process similar operations together (batch)\n3. Generate multiple candidates in parallel, verify once (speculative)",
+ g:"SC2 pro APM - same actions, less wasted motion. Remove precision you don't need, keep what you do.",
+ pro:"32-bit to 4-bit quantization = 4-8x faster with minimal quality loss. Most precision is WASTED.",
+ src:"Inference Optimization (Iusztin Ch8)"},
+{t:"b",name:"MODE LOCK",trigger:"Check for mode lock",
+ b:"System gives the same answer every time? Inject diversity. Break out of the rut.",
+ how:"1. Recognize: one path is over-rewarded, alternatives starved\n2. Inject noise, change the reward, penalize repetition\n3. Force exploration of alternatives",
+ g:"Only making roaches every game. Safe but hard-countered by air every time. Mode-collapsed into one strat.",
+ pro:"If every report sounds the same, every hire looks the same - you've mode-collapsed.",
+ src:"Mode Collapse (Langr/Bok)"},
+{t:"b",name:"SCAFFOLD",trigger:"Scaffold this",
+ b:"Structure the reasoning BEFORE expecting the answer. 2-5x fewer errors.",
+ how:"1. Chain-of-Thought: force step-by-step reasoning\n2. Self-Consistency: run multiple reasoning paths, majority vote\n3. Tree-of-Thought: explore branches, prune bad ones",
+ g:"SC2 build orders scaffold your first 5 minutes. Without the scaffold, you make suboptimal decisions under pressure.",
+ pro:"SCAFFOLD = BEAM SEARCH on reasoning + ENSEMBLE on answers. They compose.",
+ src:"Chain-of-Thought (Alammar, Wei)"},
+{t:"b",name:"ANNEAL",trigger:"Anneal this",
+ b:"Start with chaos, systematically cool to find the global best. Escape comfort zones.",
+ how:"1. Start HIGH randomness - explore everything\n2. Gradually reduce randomness over time\n3. Early: accept worse options to escape traps. Late: only accept improvements",
+ g:"Early game: scout everywhere, try things. Mid game: narrow to what works. Late game: execute one refined plan.",
+ pro:"This is how you escape the Local Minimum Trap. Accept short-term worse to find long-term best.",
+ src:"Simulated Annealing (Kirkpatrick 1983)"},
+{t:"b",name:"MOMENTUM",trigger:"Check momentum",
+ b:"When something's working, lean harder. The direction compounds.",
+ how:"1. Track direction of recent progress\n2. Consistent direction = accelerate investment\n3. Oscillating = something's wrong, investigate",
+ g:"Snowball effect in MOBAs. Winning lane gets more gold, buys better items, wins harder. Momentum compounds.",
+ pro:"Don't pivot on one bad week if the trend is good. Momentum carries you through small dips.",
+ src:"SGD Momentum (Sutton & Barto)"},
+{t:"b",name:"AUGMENT",trigger:"Augment the data",
+ b:"Limited data? Transform what you have to create 10x more signal.",
+ how:"1. Transform existing inputs (rotate, paraphrase, noise, remix)\n2. 10x your effective dataset without collecting new data\n3. Augmented data must be REALISTIC - no impossible examples",
+ g:"Mirror matchups in fighting games. Same characters but the mirror creates new things to learn from.",
+ pro:"Flipped cat = still a cat. Upside-down cat = not realistic. Keep augmentations plausible.",
+ src:"Data Augmentation (Geron)"},
+{t:"b",name:"PRUNE",trigger:"Prune this",
+ b:"Surgically remove dead weight. Permanently. 90% can go with <1% quality loss.",
+ how:"1. Find what contributes least (near-zero impact)\n2. Remove it permanently (not just disable - delete)\n3. Smaller, faster, cheaper. Almost no quality loss",
+ g:"Clearing RPG inventory. Not unequipping (that's regularize) - selling items you'll NEVER use. Frees space AND speed.",
+ pro:"Lottery ticket hypothesis: every complex system contains a lean version that performs equally well. Find it.",
+ src:"Network Pruning (LeCun 1989, Frankle)"},
+{t:"b",name:"CROSS-VALIDATE",trigger:"Cross-validate this",
+ b:"Test on every fold. No lucky splits. Your true performance has nowhere to hide.",
+ how:"1. Split into K groups. Train on K-1, test on the held-out group\n2. Rotate so every group gets tested\n3. Average performance = true capability. Variance = stability",
+ g:"Play against every race, every map. Overall win rate = true skill. 90% vs Terran means nothing if 30% vs Zerg.",
+ pro:"High variance across folds = your success depends on luck, not skill.",
+ src:"Cross-Validation (Geron, Bishop)"},
+{t:"b",name:"GATE",trigger:"Gate this",
+ b:"Not everything needs the same processing. Route to specialists. 8x capacity, same cost.",
+ how:"1. Don't send everything through everything\n2. Build a lightweight router that picks the right specialist\n3. Premium -> white-glove. Standard -> self-serve",
+ g:"RPG skill trees - you don't unlock everything. Tank doesn't need healing spells. Specialize paths.",
+ pro:"Mixture of Experts: 8x parameters, same inference cost. Route to the right expert per input.",
+ src:"Mixture of Experts (Shazeer 2017)"},
+{t:"b",name:"CHECKPOINT",trigger:"Checkpoint",
+ b:"Save state at every good point. If the next move fails, roll back instantly.",
+ how:"1. Save at every milestone\n2. Experiment fails? Roll back to last good state\n3. Never lose more than one step of progress",
+ g:"F5 before every boss fight. Cost: zero. Value: infinite.",
+ pro:"Combined with EARLY STOP: checkpoint at best performance, stop when it degrades, load the best save.",
+ src:"Model Checkpointing (Goodfellow)"},
 
-  allCards.forEach(card => {
-    const text = card.textContent.toLowerCase();
-    const name = (card.dataset.name || '').toLowerCase();
-    const trigger = (card.dataset.trigger || '').toLowerCase();
-    const match = text.includes(q) || name.includes(q) || trigger.includes(q);
-    card.classList.toggle('hidden', !match);
+// ===== C-TIER =====
+{t:"c",name:"TEMPERATURE",trigger:"High/Low/Zero temp",
+ b:"Control randomness. High = creative brainstorm. Low = precise execution. Zero = one best answer.",
+ how:"High: go wide, diverge, brainstorm\nLow: go narrow, converge, execute\nZero: deterministic, facts only",
+ g:"Difficulty slider. High = chaotic. Low = best-move mode. Zero = speedrun.",
+ pro:"Brainstorm at high temp, narrow to top 3, zero temp for final decision.",
+ src:"LLM sampling (Alammar)"},
+{t:"c",name:"BEAM SEARCH",trigger:"Beam search N",
+ b:"Explore N paths in parallel. Keep the best, kill the weak. Not greedy, not exhaustive.",
+ how:"1. Explore top 3-5 paths simultaneously\n2. After first milestone, prune weakest\n3. Double down on survivors. Select winner",
+ g:"Send a ling to each expansion. The one that finds the enemy gets attention. Empty ones get pruned.",
+ pro:"N=1 is greedy (misses better paths). N=infinity is impossible. Sweet spot: 3-5.",
+ src:"Sequence generation (Tunstall)"},
+{t:"c",name:"VOID",trigger:"Void",
+ b:"Stop analyzing. Ship it. NOW. The overthinking IS the problem.",
+ how:"1. Stop all analysis\n2. Act from no-mind\n3. Ship",
+ g:"Musashi: 'In the Void is virtue.' 4+ rounds of analysis = the analysis is the problem.",
+ pro:"Emergency brake on iteration 4+. The sword moves before the mind thinks.",
+ src:"Book of Five Rings (Musashi)"},
+{t:"c",name:"LEVERAGE",trigger:"What's the leverage?",
+ b:"Find the one action with the highest output per unit effort. Pull THAT lever only.",
+ how:"1. List all possible actions\n2. Score: output per unit effort\n3. Highest ratio = the lever. Ignore everything else",
+ g:"SC2: expanding (doubles income) vs micro-ing a marine (marginal). Always expand.",
+ pro:"Setting direction for 10 people = higher leverage than doing one task yourself.",
+ src:"High Output Management (Grove)"},
+{t:"c",name:"SMALLER CIRCLES",trigger:"Smaller circles",
+ b:"Find the fractal core - the smallest version that contains the full essence.",
+ how:"1. Find simplest version that captures the FULL dynamic\n2. Not just 'less' (MVP) - the micro that teaches the macro\n3. Master the small circle. It contains the large circle",
+ g:"Master one combo before the full moveset. The combo teaches timing, spacing, punishing - the whole game.",
+ pro:"Compression that preserves the full dynamic. The irreducible core.",
+ src:"The Art of Learning (Waitzkin)"},
+{t:"c",name:"CLIP",trigger:"Clip this",
+ b:"Hard cap on anything that could explode. Boundaries prevent catastrophe.",
+ how:"1. Identify unbounded variables (spend, scope, risk)\n2. Set hard maximum\n3. One runaway decision shouldn't bankrupt operations",
+ g:"Poker bet sizing. Never all-in unless certain. Cost of restraint is small. Cost of one bad all-in = tournament.",
+ pro:"CLIP sets the hard limit. REGULARIZE prevents needing it. Use both.",
+ src:"Gradient Clipping (Transformers)"},
+{t:"c",name:"ONLINE",trigger:"Learn online",
+ b:"Learn as you work. Don't retrain from scratch - update incrementally.",
+ how:"1. Production feedback improves the system over time\n2. Replay old successes alongside new data (prevent forgetting)\n3. Test new versions before deploying",
+ g:"Adaptive MMR. System learns your skill as you play. But overcorrects after bad streaks.",
+ pro:"Keep a 'greatest hits' library. Replay alongside new work to maintain skills.",
+ src:"Online Learning (Huyen, Goodfellow)"},
+{t:"c",name:"DECAY",trigger:"Decay the step size",
+ b:"Big moves early, tiny adjustments late. Don't overshoot your target.",
+ how:"1. Start with large steps (fast progress)\n2. Reduce step size as you approach the goal\n3. Prevents overshooting the optimal solution",
+ g:"Early SC2: macro hard, big expansions. Late game: micro, precise movements. Step size naturally decays.",
+ pro:"Too fast forever = oscillate and never converge. Big pivots early, fine-tuning late.",
+ src:"Learning Rate Scheduling (Goodfellow)"},
+{t:"c",name:"BOOTSTRAP",trigger:"Bootstrap this",
+ b:"Don't need more data to measure uncertainty. Resample what you have.",
+ how:"1. Resample from your existing data (with replacement)\n2. Run analysis on each resample\n3. Variation across resamples = your uncertainty",
+ g:"Same Slay the Spire seed, 100 different card choices. Variance in outcomes = how much was skill vs luck.",
+ pro:"The Swiss Army knife of statistics. No assumptions needed about the underlying distribution.",
+ src:"Bootstrap (Efron 1979)"},
+{t:"c",name:"EARLY STOP",trigger:"Early stop",
+ b:"More training past the sweet spot = memorizing, not learning. Know when to stop.",
+ how:"1. Monitor validation performance (not training performance)\n2. When it stops improving, STOP\n3. Load your best CHECKPOINT. That was the peak.",
+ g:"Farming past full build in a MOBA. More farm does nothing. Push objectives NOW.",
+ pro:"Free to implement, prevents overfitting. Patience of 5-10 rounds prevents stopping on a fluke dip.",
+ src:"Early Stopping (Goodfellow)"},
+{t:"c",name:"COLD START",trigger:"Cold start protocol",
+ b:"Zero users, zero data. Bootstrap with rules, transition to data-driven as volume grows.",
+ how:"1. Start with heuristics and expert rules\n2. Rules generate the first data\n3. Transition: rules -> data-driven as volume grows",
+ g:"SC2 opening build order. Scripted first 2 minutes because you have zero info. Once you scout, adapt.",
+ pro:"Your cold start solution doesn't have to be great. Just good enough to generate the data that feeds the real system.",
+ src:"Cold Start Problem (Huyen)"}
+];
+
+// ===== MONSTERS =====
+const M=[
+{name:"The Overfitting Mimic",skulls:4,
+ problem:"System works perfectly on known examples but fails on anything new.",
+ cast:["REGULARIZE","AUGMENT","EARLY STOP","CROSS-VALIDATE"],
+ insight:"Memorization is not learning. The gap between training and test performance IS the overfitting measure."},
+{name:"Vanishing Gradient Wraith",skulls:3,
+ problem:"Deep system stops learning. Signal dies before reaching the layers that need it.",
+ cast:["SCAFFOLD","MOMENTUM","CHECKPOINT"],
+ insight:"Depth without signal propagation is wasted capacity. Add skip connections - let signal shortcut through."},
+{name:"Cold Start Dragon",skulls:5,
+ problem:"No data, no users, no momentum. Need users to get data, need data to get users.",
+ cast:["COLD START","FOUNDATION","BOOTSTRAP","TRANSFER"],
+ insight:"Every great system was once terrible. Design for the transition from rules to data-driven."},
+{name:"The Dimensionality Hydra",skulls:4,
+ problem:"More features makes it WORSE. Space explodes exponentially.",
+ cast:["ABLATE","EMBED","PRUNE","FEATURE ENGINEER"],
+ insight:"Less is more. 5-10 right features beat 200 noisy ones. Embed to compress dimensions."},
+{name:"Catastrophic Forgetting Lich",skulls:4,
+ problem:"Learning new skills destroys old ones. Can't walk and chew gum.",
+ cast:["ONLINE","CHECKPOINT","AUGMENT"],
+ insight:"Replay old successes when training on new tasks. The brain does this during sleep."},
+{name:"Exploding Gradient Elemental",skulls:3,
+ problem:"Numbers grow without bound. Everything becomes NaN. System self-destructs.",
+ cast:["CLIP","DECAY","REGULARIZE","CHECKPOINT"],
+ insight:"Unbounded systems eventually explode. Cap everything that can run away."},
+{name:"Hallucination Phantom",skulls:5,
+ problem:"Confidently generates plausible nonsense. Sounds right. Isn't.",
+ cast:["CALIBRATE","RED TEAM","ADVERSARIAL"],
+ insight:"Confidence and correctness are independent. Demand evidence, not assertions."},
+{name:"Technical Debt Hydra",skulls:4,
+ problem:"Every fix creates two new bugs. The hack pile grows faster than you can clean it.",
+ cast:["ABLATE","BACKPROP","PRUNE","PIPELINE"],
+ insight:"Debt compounds. Sometimes burning it down and rebuilding is faster than untangling."},
+{name:"Local Minimum Trap",skulls:3,
+ problem:"'Good enough' plateau. The real best is much better but you'd have to get worse first.",
+ cast:["ANNEAL","ENSEMBLE","BEAM SEARCH"],
+ insight:"To reach great, you must temporarily accept worse. ANNEAL: high randomness early, refine late."},
+{name:"Distribution Shift Shapeshifter",skulls:5,
+ problem:"World changed. Model didn't notice. Predictions silently decay.",
+ cast:["DRIFT","CALIBRATE","ONLINE","LAB vs LIVE"],
+ insight:"All models are trained on the past and deployed into the future. The future is always different."},
+{name:"Data Poisoning Assassin",skulls:4,
+ problem:"Corrupted inputs silently skew everything. You don't know what you can't trust.",
+ cast:["CURATE","LEAKAGE","RED TEAM","ADVERSARIAL"],
+ insight:"Simple model on clean data beats complex model on dirty data. Invest in data quality."},
+{name:"Scaling Wall Titan",skulls:5,
+ problem:"Works at 10 users. Explodes at 10,000. Architecture doesn't survive growth.",
+ cast:["COMPRESS","PIPELINE","HEDGE","GATE"],
+ insight:"Design for 10x from day one. Not 100x (premature). But the architecture must bend, not break."},
+{name:"Feature Creep Slime",skulls:3,
+ problem:"'Just one more feature' repeated until nothing ships. Scope absorbs everything.",
+ cast:["ABLATE","LOSS FUNCTION","SMALLER CIRCLES","VOID"],
+ insight:"Every feature costs maintenance forever. Define the metric, cut everything that doesn't serve it. Ship."},
+{name:"Latency Vampire",skulls:3,
+ problem:"Death by a thousand milliseconds. Each component adds 50ms. Users leave at 3 seconds.",
+ cast:["COMPRESS","PIPELINE","PRUNE","GATE"],
+ insight:"Speed is a feature. Amazon: every 100ms of latency = 1% revenue loss."},
+{name:"Survivorship Bias Ghost",skulls:4,
+ problem:"You study successes but not failures. You're learning the wrong lessons.",
+ cast:["RED TEAM","COST OF WRONG","CALIBRATE"],
+ insight:"The graveyard teaches more than the podium. Always ask: what would I NOT see if I were wrong?"},
+{name:"Goodhart's Cobra",skulls:5,
+ problem:"Metric goes up. Actual outcome goes down. The measure became the target.",
+ cast:["REWARD","LOSS FUNCTION","ALIGN","RED TEAM"],
+ insight:"When the metric IS the target, it stops being a good metric. Use multiple uncorrelated metrics."},
+{name:"Sunk Cost Zombie",skulls:3,
+ problem:"Dead project keeps walking because you already invested. 'We can't stop now.'",
+ cast:["COST OF WRONG","BACKPROP","VOID"],
+ insight:"Past investment is irrelevant. Only question: is this the best use of FUTURE resources? If no, kill it."},
+{name:"Premature Optimization Demon",skulls:3,
+ problem:"Perfecting things that might be deleted tomorrow. Polishing a prototype.",
+ cast:["LOSS FUNCTION","SMALLER CIRCLES","FOUNDATION"],
+ insight:"Make it work. Make it right. THEN make it fast. Profile first - the bottleneck isn't where you think."},
+{name:"Mode Collapse Worm",skulls:4,
+ problem:"Every output looks the same regardless of input. Diversity died.",
+ cast:["MODE LOCK","ANNEAL","TEMPERATURE","AUGMENT"],
+ insight:"If every hire looks the same, every report reads the same - you've mode-collapsed. Inject diversity."},
+{name:"Black Box Oracle",skulls:3,
+ problem:"Accurate predictions. Zero explainability. When it fails, you can't debug why.",
+ cast:["ATTENTION","LATENT","SCAFFOLD","DISTILL"],
+ insight:"Accuracy without explainability is brittle trust. An answer you can't explain is an answer you can't fix."}
+];
+
+// ===== CHAINS =====
+const CH=[
+{name:"Core Chain",when:"Any decision. The default thinking sequence.",
+ steps:["LOSS FUNCTION","BEAM SEARCH","ABLATE","RED TEAM","DISTILL","VOID"]},
+{name:"Revenue Check",when:"Before investing in any revenue initiative.",
+ steps:["COST OF WRONG","REWARD","BANDIT","CURRICULUM"]},
+{name:"System Health",when:"Regular diagnostic sweep for production systems.",
+ steps:["DRIFT","LEAKAGE","CALIBRATE","HEDGE"]},
+{name:"Emergency Brake",when:"Something broke. Stop bleeding, find root cause, recover.",
+ steps:["CHECKPOINT","BACKPROP","CLIP","VOID"]},
+{name:"Research Sprint",when:"Exploring a new domain or problem space.",
+ steps:["LOSS FUNCTION","CURATE","BEAM SEARCH","SCAFFOLD","ABLATE","DISTILL"]},
+{name:"Build Sprint",when:"Building something new from scratch.",
+ steps:["FOUNDATION","LATENT","ENSEMBLE","RED TEAM","ALIGN","COMPRESS"]},
+{name:"New Market Entry",when:"Entering a new domain with zero data or users.",
+ steps:["COLD START","TRANSFER","CURRICULUM","FOUNDATION","BANDIT"]},
+{name:"System Hardening",when:"Making a working system bulletproof.",
+ steps:["CROSS-VALIDATE","ADVERSARIAL","RED TEAM","PRUNE","CHECKPOINT"]},
+{name:"Scale Up",when:"Growing from 10 users to 10,000.",
+ steps:["PIPELINE","COMPRESS","GATE","HEDGE","CHECKPOINT","LAB vs LIVE"]},
+{name:"Learning Loop",when:"Continuous improvement cycle for agents and systems.",
+ steps:["CALIBRATE","DRIFT","AUGMENT","ONLINE","EARLY STOP","CHECKPOINT"]}
+];
+
+// ===== INSTALL TEXT GENERATORS =====
+function genFull(){
+  let t = "## THE SPELL BOOK - Complete Install\n## Copy this into any LLM system prompt for full spell casting.\n\n";
+  t += "### SPELL TRIGGERS\nSay the trigger phrase to activate the full reasoning framework.\n\n";
+  const tiers = {s:"S-TIER (Use Constantly)",a:"A-TIER (High Frequency)",b:"B-TIER (Situational)",c:"C-TIER (Utility)"};
+  for(const [k,v] of Object.entries(tiers)){
+    t += `#### ${v}\n`;
+    S.filter(s=>s.t===k).forEach(s=>{
+      t += `\n**${s.name}** - Trigger: "${s.trigger}"\nBenefit: ${s.b}\nProtocol:\n${s.how}\nPro tip: ${s.pro}\n`;
+    });
+    t += "\n";
+  }
+  t += "### COMBAT CHAINS\nPre-built sequences for common situations.\n\n";
+  CH.forEach(c=>{
+    t += `**${c.name}** - ${c.when}\nSequence: ${c.steps.join(" -> ")}\n\n`;
   });
-
-  // Hide empty sections
-  allSections.forEach(sec => {
-    const section = sec.dataset.section;
-    const grid = sec.nextElementSibling;
-    const visible = grid ? [...grid.children].some(c => !c.classList.contains('hidden')) : false;
-    sec.style.display = visible ? '' : 'none';
+  t += "### BESTIARY - Problem -> Spell Lookup\n\n";
+  M.forEach(m=>{
+    t += `**${m.name}** (Danger: ${m.skulls}/5)\nProblem: ${m.problem}\nCounter-spells: ${m.cast.join(", ")}\n\n`;
   });
-});
+  return t;
+}
 
-// FILTER
-const filterBtns = $$('.filter-btn');
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    filterBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const filter = btn.dataset.filter;
+function genCore(){
+  let t = "## THE SPELL BOOK - Core Spells (S + A Tier)\n## The 22 spells you'll use 80% of the time.\n\n";
+  S.filter(s=>s.t==='s'||s.t==='a').forEach(s=>{
+    t += `**${s.name}** - Trigger: "${s.trigger}"\nBenefit: ${s.b}\nProtocol:\n${s.how}\nPro tip: ${s.pro}\n\n`;
+  });
+  t += "### KEY CHAINS\n\n";
+  CH.slice(0,5).forEach(c=>{
+    t += `**${c.name}** - ${c.when}\nSequence: ${c.steps.join(" -> ")}\n\n`;
+  });
+  return t;
+}
 
-    searchInput.value = '';
+function genTriggers(){
+  let t = "## THE SPELL BOOK - Trigger Reference\n## Minimal footprint. Say the trigger, LLM fills in the framework.\n\n";
+  const tiers = {s:"S",a:"A",b:"B",c:"C"};
+  S.forEach(s=>{
+    t += `[${tiers[s.t]}] ${s.name} - "${s.trigger}" - ${s.b}\n`;
+  });
+  return t;
+}
 
-    if (filter === 'all') {
-      allCards.forEach(c => c.classList.remove('hidden'));
-      allSections.forEach(s => s.style.display = '');
-      return;
+let currentInstall = 'full';
+function setInstall(mode){
+  currentInstall = mode;
+  document.querySelectorAll('.install-card').forEach(c=>c.classList.remove('sel'));
+  event.currentTarget.classList.add('sel');
+  renderInstall();
+}
+
+function renderInstall(){
+  const out = document.getElementById('install-output');
+  let text;
+  if(currentInstall==='full') text = genFull();
+  else if(currentInstall==='core') text = genCore();
+  else text = genTriggers();
+
+  out.innerHTML = `<div class="code-block"><button class="copy-btn" onclick="copyInstall(this)">Copy to Clipboard</button><pre>${escHtml(text)}</pre></div>`;
+}
+
+function copyInstall(btn){
+  let text;
+  if(currentInstall==='full') text = genFull();
+  else if(currentInstall==='core') text = genCore();
+  else text = genTriggers();
+
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(()=>{ btn.textContent = 'Copy to Clipboard'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function escHtml(t){
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ===== RENDER =====
+function renderS(){
+  const g={s:document.getElementById('gs'),a:document.getElementById('ga'),b:document.getElementById('gb'),c:document.getElementById('gc')};
+  Object.values(g).forEach(x=>x.innerHTML='');
+  S.forEach((s,i)=>{
+    const c=document.createElement('div');c.className='sc';c.dataset.idx=i;c.onclick=()=>tog(c,'sc');
+    c.innerHTML=`<div class="sc-top"><div class="dot"></div><div style="flex:1"><div class="sn">${s.name}</div><div class="sb">${s.b}</div><div class="trigger-word">Say: "${s.trigger}"</div></div><div class="arr">&#9660;</div></div><div class="sd"><div class="sd-lbl">How To Use</div><div class="sd-txt">${s.how.replace(/\n/g,'<br>')}</div><div class="gbox">${s.g}</div><div class="pbox">${s.pro}</div><div class="src">${s.src}</div></div>`;
+    if(g[s.t])g[s.t].appendChild(c);
+  });
+}
+
+// ===== BESTIARY DIAGNOSIS ENGINE v2 =====
+
+// Synonym/concept bridge — maps plain English to ML vocabulary in monster descriptions
+const SYN = {
+  stuck:['plateau','stops','stuck','stagnate','blocked','cant progress','not learning','no momentum'],
+  slow:['latency','milliseconds','slow','speed','loading','delay','timeout','performance'],
+  broken:['fails','breaks','bug','error','crash','self-destructs','explodes','broke'],
+  ship:['ship','deploy','launch','release','deliver','publish','push','production'],
+  feature:['feature','scope','creep','add','build','requirement','backlog'],
+  wrong:['wrong','incorrect','nonsense','hallucinate','confident','plausible','inaccurate','false'],
+  scale:['scale','growth','users','traffic','10000','load','capacity','explodes'],
+  data:['data','input','corrupted','poisoned','dirty','quality','noise','bias'],
+  metric:['metric','kpi','measure','target','outcome','number','goal','okr'],
+  forget:['forget','lose','destroy','overwrite','catastrophic','old','previous','regression'],
+  complex:['complex','complicated','dimensions','features','variables','too many','overwhelming'],
+  trust:['trust','explain','black box','why','interpret','understand','debug','opaque'],
+  debt:['debt','hack','patch','workaround','legacy','mess','tangled','spaghetti'],
+  repeat:['repeat','same','identical','diverse','variety','mode collapse','uniform','monoton'],
+  change:['change','shift','moved','different','world changed','assumptions','outdated','stale'],
+  bias:['bias','survivorship','success','failure','lesson','learning wrong','cherry pick'],
+  sunk:['sunk','invested','cant stop','already spent','committed','abandon','kill','pivot'],
+  optimize:['premature','optimize','perfect','polish','early','not ready','prototype'],
+  start:['start','zero','cold','no data','no users','chicken egg','bootstrap','begin','nothing'],
+  overfit:['overfit','memorize','known','new','generalize','training','test','works here fails there'],
+  revenue:['revenue','sales','money','income','profit','margin','declining','growth','conversion','churn','retention','customers','losing'],
+  team:['team','hire','hiring','people','culture','onboarding','turnover','morale','execute','execution','alignment','misaligned'],
+  growth:['growth','grow','scale','expand','traction','plateau','stall','acquisition','market','penetration','adoption'],
+  decision:['decision','choose','choose','tradeoff','option','direction','strategy','uncertain','unclear','commit','paralysis'],
+  waste:['waste','inefficient','bloat','overhead','cost','expensive','burning','spend','budget','resources','lean']
+};
+
+function exDiag(el){ document.getElementById('diag-in').value = el.textContent; diagnose(); }
+
+let browseMode = false;
+function toggleBrowse(){
+  browseMode = !browseMode;
+  const btn = document.getElementById('diag-browse');
+  btn.classList.toggle('active', browseMode);
+  btn.textContent = browseMode ? 'Back to Diagnosis' : 'Browse All Monsters';
+  const out = document.getElementById('diag-out');
+  if(browseMode) renderBrowse(out);
+  else out.innerHTML='<div class="diag-empty">Describe what\'s broken, or click an example above.<br>The Bestiary will find the monsters lurking in your problem.</div>';
+}
+
+function renderBrowse(out){
+  let html = '';
+  const sorted = [...M].sort((a,b)=>b.skulls-a.skulls);
+  sorted.forEach((m,rank)=>{
+    const sk = '\u2620'.repeat(m.skulls) + '<span style="opacity:0.2">' + '\u2620'.repeat(5-m.skulls) + '</span>';
+    html += `<div class="diag-match dm-sev-${m.skulls}" style="animation-delay:${rank*0.04}s">
+      <div class="dm-head">
+        <div class="dm-icon">${m.skulls>=5?'\uD83D\uDC80':m.skulls>=4?'\u2620':'\u26A0'}</div>
+        <div class="dm-name">${m.name}</div>
+        <div class="dm-score">${sk}</div>
+      </div>
+      <div class="dm-problem">${m.problem}</div>
+      <div class="dm-insight">${m.insight}</div>
+      <div class="dm-rx">
+        <div class="dm-rx-label">Counter-Spells</div>
+        <div class="dm-spells">${m.cast.map(c=>'<span class="cast-tag" onclick="jumpToSpell(\''+c+'\')">'+c+'</span>').join('')}</div>
+      </div>
+    </div>`;
+  });
+  out.innerHTML = html;
+}
+
+function diagnose(){
+  const input = document.getElementById('diag-in').value.trim();
+  const out = document.getElementById('diag-out');
+  const btn = document.getElementById('diag-go');
+  if(!input){ out.innerHTML='<div class="diag-empty">Describe what\'s broken, or click an example above.<br>The Bestiary will find the monsters lurking in your problem.</div>'; return; }
+
+  // If in browse mode, switch back
+  if(browseMode){ browseMode=false; document.getElementById('diag-browse').classList.remove('active'); document.getElementById('diag-browse').textContent='Browse All Monsters'; }
+
+  // Scanning animation
+  btn.querySelector('.mm-spinner').style.display='inline-block';
+  btn.childNodes.forEach(n=>{if(n.nodeType===3) n.textContent=' Scanning...';});
+  setTimeout(()=>{
+    btn.querySelector('.mm-spinner').style.display='none';
+    btn.childNodes.forEach(n=>{if(n.nodeType===3) n.textContent=' Diagnose';});
+    renderDiagnosis(input.toLowerCase(), out);
+  }, 500);
+}
+
+function tokenize(text){ return text.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>2); }
+
+function expandWithSynonyms(inputTokens){
+  const expanded = new Set(inputTokens);
+  const inputJoined = inputTokens.join(' ');
+  for(const token of inputTokens){
+    for(const [concept, syns] of Object.entries(SYN)){
+      // Single-word synonym match
+      const matched = syns.some(s => {
+        // Handle multi-word synonyms by checking against joined input
+        if(s.includes(' ')) return inputJoined.includes(s);
+        return s.includes(token) || token.includes(s);
+      });
+      if(matched){
+        // Add all single-word synonyms from this concept cluster
+        syns.forEach(s => { if(!s.includes(' ')) expanded.add(s); });
+        expanded.add(concept);
+      }
     }
-
-    allSections.forEach(sec => {
-      sec.style.display = sec.dataset.section === filter ? '' : 'none';
-    });
-
-    allCards.forEach(card => {
-      const tier = card.dataset.tier || card.closest('[data-tier]')?.dataset.tier;
-      const parent = card.closest('.spell-grid, .bestiary-grid');
-      const parentTier = parent?.dataset.tier;
-      card.classList.toggle('hidden', parentTier !== filter && tier !== filter);
-    });
-  });
-});
-
-// COPY TRIGGER
-$$('.spell-trigger').forEach(trigger => {
-  trigger.addEventListener('click', () => {
-    const text = trigger.dataset.copy || trigger.textContent;
-    navigator.clipboard.writeText(text).then(() => {
-      trigger.classList.add('copied');
-      trigger.textContent = 'Copied!';
-      const toast = $('#toast');
-      toast.textContent = `Copied: ${text}`;
-      toast.classList.add('show');
-      setTimeout(() => { toast.classList.remove('show'); }, 1500);
-      setTimeout(() => { trigger.classList.remove('copied'); trigger.textContent = `"${text}"`; }, 1500);
-    });
-  });
-});
-
-// KEYBOARD SHORTCUT
-document.addEventListener('keydown', e => {
-  if (e.key === '/' && document.activeElement !== searchInput) {
-    e.preventDefault();
-    searchInput.focus();
   }
-  if (e.key === 'Escape') {
-    searchInput.value = '';
-    searchInput.dispatchEvent(new Event('input'));
-    searchInput.blur();
+  return [...expanded];
+}
+
+function scoreMatch(inputRaw, target){
+  const inputTokens = tokenize(inputRaw);
+  const expanded = expandWithSynonyms(inputTokens);
+  const targetLower = target.toLowerCase();
+  const targetTokens = tokenize(target);
+
+  let directHits = 0, synHits = 0;
+
+  // Direct token matches (worth more)
+  for(const it of inputTokens){
+    for(const tt of targetTokens){
+      if(tt.includes(it) || it.includes(tt)){ directHits++; break; }
+    }
   }
+
+  // Expanded synonym matches (worth less but still count)
+  for(const ex of expanded){
+    if(ex.length < 3) continue;
+    if(targetLower.includes(ex)) synHits++;
+  }
+
+  // Substring phrase match
+  let phraseBonus = 0;
+  for(const it of inputTokens){
+    if(it.length >= 4 && targetLower.includes(it)) phraseBonus += 0.5;
+  }
+
+  const raw = inputTokens.length > 0
+    ? (directHits * 2 + synHits * 0.8 + phraseBonus) / (inputTokens.length * 2)
+    : 0;
+  return Math.min(raw, 1.0);
+}
+
+function renderDiagnosis(input, out){
+  // Score monsters — combine problem + insight + name text
+  const scored = M.map((m,i)=>{
+    const text = m.problem + ' ' + m.insight + ' ' + m.name;
+    const s = scoreMatch(input, text);
+    // Severity weight: deadlier monsters get slight boost when scores are close
+    const weighted = s * (1 + m.skulls * 0.03);
+    return {m, s: weighted, raw: s, i};
+  }).sort((a,b)=>b.s-a.s);
+
+  // Take top matches above threshold, but ALWAYS show at least top 2 if any score > 0
+  const threshold = 0.08;
+  let matches = scored.filter(x=>x.s > threshold).slice(0,5);
+  if(matches.length === 0 && scored[0].s > 0) matches = scored.slice(0,2);
+
+  // Score spells directly
+  const spellScored = S.map((s,i)=>{
+    const score = scoreMatch(input, s.b + ' ' + s.name + ' ' + s.how);
+    return {s, score, i};
+  }).filter(x=>x.score > 0.1).sort((a,b)=>b.score-a.score).slice(0,5);
+
+  // Remove spells already covered by monster casts
+  const coveredSpells = new Set();
+  matches.forEach(x=>x.m.cast.forEach(c=>coveredSpells.add(c.toUpperCase())));
+  const directSpells = spellScored.filter(x=>!coveredSpells.has(x.s.name.toUpperCase()));
+
+  if(matches.length === 0 && directSpells.length === 0){
+    out.innerHTML='<div class="diag-empty">No clear match. Try describing the <em>symptoms</em> — what\'s actually going wrong? Or <span style="color:#ff8877;cursor:pointer;text-decoration:underline" onclick="toggleBrowse()">browse all monsters</span>.</div>';
+    return;
+  }
+
+  let html = '';
+
+  // Monster matches with severity-based styling
+  matches.forEach((x,rank)=>{
+    const m = x.m;
+    const sk = '\u2620'.repeat(m.skulls) + '<span style="opacity:0.2">' + '\u2620'.repeat(5-m.skulls) + '</span>';
+    // Absolute percentage — scale raw score (0-1) to meaningful display range
+    const displayPct = Math.min(99, Math.max(20, Math.round(x.s * 95)));
+    const icon = m.skulls >= 5 ? '\uD83D\uDC80' : m.skulls >= 4 ? '\u2620' : '\u26A0';
+    html += `<div class="diag-match dm-sev-${m.skulls}" style="animation-delay:${rank*0.1}s">
+      <div class="dm-head">
+        <div class="dm-icon">${icon}</div>
+        <div class="dm-name">${m.name}</div>
+        <div class="dm-score">${displayPct}% match ${sk}</div>
+      </div>
+      <div class="dm-problem">${m.problem}</div>
+      <div class="dm-insight">${m.insight}</div>
+      <div class="dm-rx">
+        <div class="dm-rx-label">Counter-Spells</div>
+        <div class="dm-spells">${m.cast.map(c=>'<span class="cast-tag" onclick="jumpToSpell(\''+c+'\')">'+c+'</span>').join('')}</div>
+      </div>
+    </div>`;
+  });
+
+  // Aggregate top prescribed spells across all matched monsters
+  const spellFreq = {};
+  matches.forEach(x=>x.m.cast.forEach(c=>{
+    spellFreq[c] = (spellFreq[c]||0) + 1;
+  }));
+  const topRx = Object.entries(spellFreq).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  if(topRx.length > 0 && matches.length >= 3){
+    html += `<div class="dm-direct" style="margin-top:20px;padding-top:16px;border-top:2px solid #4a2018;">
+      <div class="dm-direct-label" style="color:#44aa44;">\u2694 Top Prescribed Spells (across all matches)</div>
+      <div class="dm-spells" style="margin-top:8px;">`;
+    topRx.forEach(([name,count])=>{
+      html += `<span class="cast-tag" onclick="jumpToSpell('${name}')" style="font-size:0.85rem;padding:6px 14px;">${name} <span style="opacity:0.5;font-size:0.7rem;">\u00D7${count}</span></span>`;
+    });
+    html += '</div></div>';
+  }
+
+  // Direct spell matches (not covered by monsters)
+  if(directSpells.length > 0){
+    html += '<div class="dm-direct"><div class="dm-direct-label">Additional Spells Detected</div>';
+    directSpells.slice(0,3).forEach(x=>{
+      html += `<div class="dm-direct-spell" onclick="jumpToSpell('${x.s.name}')">
+        <div class="dm-ds-name">${x.s.name}</div>
+        <div class="dm-ds-trigger">Say: "${x.s.trigger}"</div>
+        <div class="dm-ds-desc">${x.s.b}</div>
+      </div>`;
+    });
+    html += '</div>';
+  }
+
+  out.innerHTML = html;
+}
+
+// Enter key to diagnose
+document.addEventListener('DOMContentLoaded',()=>{
+  const din = document.getElementById('diag-in');
+  if(din) din.addEventListener('keydown',(e)=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();diagnose();}});
 });
+
+function renderM(){}
+
+function renderC(){
+  const g=document.getElementById('cgrid');g.innerHTML='';
+  CH.forEach(ch=>{
+    const c=document.createElement('div');c.className='cc';
+    const stepsHtml = ch.steps.map((s,i)=>{
+      const arrow = i < ch.steps.length-1 ? '<span class="chain-arrow"> &#x2794; </span>' : '';
+      return `<span class="chain-spell" onclick="jumpToSpell('${s}')">${s}</span>${arrow}`;
+    }).join('');
+    c.innerHTML=`<h3>${ch.name}</h3><div class="when">${ch.when}</div><div class="chain-steps">${stepsHtml}</div>`;
+    g.appendChild(c);
+  });
+}
+
+// ===== CROSS-LINKING =====
+// Determine current tab
+function currentTab(){
+  const active = document.querySelector('.pane.on');
+  return active ? active.id.replace('p-','') : 'spells';
+}
+
+function jumpToSpell(name){
+  const clean = name.replace(/\s*\d+$/,'').toUpperCase();
+  const idx = S.findIndex(s=>s.name.toUpperCase().includes(clean));
+  if(idx===-1) return;
+  const spell = S[idx];
+  const tab = currentTab();
+
+  // If we're in Bestiary, Chains, or Intel — show inline preview overlay (don't navigate away)
+  if(tab === 'bestiary' || tab === 'chains' || tab === 'intel'){
+    showSpellPreview(spell, idx);
+    return;
+  }
+
+  // In Spells tab — scroll to it directly
+  ft('all');
+  const cards = document.querySelectorAll('.sc');
+  let target = null;
+  cards.forEach(c=>{if(parseInt(c.dataset.idx)===idx) target=c;});
+  if(!target) return;
+  document.querySelectorAll('.sc.ex').forEach(c=>c.classList.remove('ex'));
+  target.classList.add('ex');
+  target.classList.add('hl');
+  setTimeout(()=>target.classList.remove('hl'), 2000);
+  target.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function showSpellPreview(spell, idx){
+  const tierLabels = {s:'S-Tier',a:'A-Tier',b:'B-Tier',c:'C-Tier'};
+  const card = document.getElementById('sp-card');
+  card.innerHTML = `
+    <button class="sp-close" onclick="closePreview()">&times;</button>
+    <div class="sp-tier sp-tier-${spell.t}">${tierLabels[spell.t]}</div>
+    <div class="sp-name">${spell.name}</div>
+    <div class="sp-trigger">Say: "${spell.trigger}"</div>
+    <div class="sp-benefit">${spell.b}</div>
+    <div class="sp-section-label">How To Use</div>
+    <div class="sp-how">${spell.how.replace(/\n/g,'<br>')}</div>
+    <div class="gbox">${spell.g}</div>
+    <div class="pbox">${spell.pro}</div>
+    <div class="src">${spell.src}</div>
+    <button class="sp-go-btn" onclick="closePreview();go('spells');setTimeout(()=>{ft('all');const cs=document.querySelectorAll('.sc');cs.forEach(c=>{if(parseInt(c.dataset.idx)===${idx}){document.querySelectorAll('.sc.ex').forEach(x=>x.classList.remove('ex'));c.classList.add('ex');c.classList.add('hl');setTimeout(()=>c.classList.remove('hl'),2000);c.scrollIntoView({behavior:'smooth',block:'center'});}});},100);">View Full Spell &rarr;</button>
+  `;
+  document.getElementById('sp-overlay').classList.add('open');
+  // ESC to close
+  document.addEventListener('keydown', escPreview);
+}
+
+function closePreview(){
+  document.getElementById('sp-overlay').classList.remove('open');
+  document.removeEventListener('keydown', escPreview);
+}
+
+function escPreview(e){ if(e.key==='Escape') closePreview(); }
+
+// ===== SEARCH =====
+function doSearch(q){
+  q = q.toLowerCase().trim();
+  if(!q){
+    // Reset - show all
+    document.querySelectorAll('.sc,.mc,.cc').forEach(el=>el.classList.remove('hidden'));
+    document.querySelectorAll('.tier').forEach(t=>t.style.display='');
+    return;
+  }
+  // Search spells
+  document.querySelectorAll('.sc').forEach(c=>{
+    const i = parseInt(c.dataset.idx);
+    const s = S[i];
+    const haystack = (s.name+' '+s.b+' '+s.trigger+' '+s.how+' '+s.g+' '+s.pro+' '+s.src).toLowerCase();
+    c.classList.toggle('hidden', !haystack.includes(q));
+  });
+  // Hide empty tiers
+  document.querySelectorAll('.tier').forEach(t=>{
+    const visible = t.querySelectorAll('.sc:not(.hidden)').length;
+    t.style.display = visible ? '' : 'none';
+  });
+  // Search monsters
+  document.querySelectorAll('.mc').forEach((c,i)=>{
+    const m = M[i];
+    const haystack = (m.name+' '+m.problem+' '+m.cast.join(' ')+' '+m.insight).toLowerCase();
+    c.classList.toggle('hidden', !haystack.includes(q));
+  });
+  // Search chains
+  document.querySelectorAll('.cc').forEach((c,i)=>{
+    const ch = CH[i];
+    const haystack = (ch.name+' '+ch.when+' '+ch.steps.join(' ')).toLowerCase();
+    c.classList.toggle('hidden', !haystack.includes(q));
+  });
+}
+
+function tog(el,cls){
+  const was=el.classList.contains('ex');
+  document.querySelectorAll('.'+cls+'.ex').forEach(c=>c.classList.remove('ex'));
+  if(!was)el.classList.add('ex');
+}
+
+function ft(tier){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  document.querySelector('.fbtn[data-f="'+tier+'"]').classList.add('on');
+  document.querySelectorAll('.tier').forEach(s=>{s.style.display=(tier==='all'||s.dataset.t===tier)?'':'none';});
+}
+
+function go(tab){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.pane').forEach(t=>t.classList.remove('on'));
+  document.querySelector('.tab[onclick="go(\''+tab+'\')"]').classList.add('on');
+  document.getElementById('p-'+tab).classList.add('on');
+  if(tab==='install') renderInstall();
+}
+
+renderS();renderM();renderC();
 </script>
 </body>
 </html>
