@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Spell Book — PHSFRS</title>
+<meta name="description" content="49 Spells from 49 AI/ML Books. Token-optimized reasoning protocols for AI operators.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a28;--surface3:#222235;
+  --border:#2a2a3d;--text:#e0e0e8;--text2:#8888a0;--text3:#555570;
+  --accent:#7c5cfc;--accent2:#a78bfa;--accent-glow:rgba(124,92,252,0.15);
+  --s-tier:#ff6b6b;--a-tier:#ffd93d;--b-tier:#6bcb77;--c-tier:#4d96ff;
+  --chain:#ff9f43;--beast:#e056a0;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --mono:'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* HEADER */
+.hero{text-align:center;padding:4rem 2rem 3rem;background:linear-gradient(180deg,rgba(124,92,252,0.08) 0%,transparent 100%);border-bottom:1px solid var(--border)}
+.hero h1{font-size:2.5rem;font-weight:800;letter-spacing:-0.02em;background:linear-gradient(135deg,#fff 0%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .sub{color:var(--text2);font-size:1.1rem;margin-top:0.5rem}
+.hero .count{color:var(--text3);font-size:0.85rem;margin-top:0.25rem;font-family:var(--mono)}
+
+/* SEARCH + FILTER BAR */
+.controls{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem 2rem}
+.controls-inner{max-width:900px;margin:0 auto;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center}
+.search-box{flex:1;min-width:200px;position:relative}
+.search-box input{width:100%;padding:0.6rem 1rem 0.6rem 2.5rem;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:0.95rem;outline:none;transition:border-color 0.2s}
+.search-box input:focus{border-color:var(--accent)}
+.search-box .icon{position:absolute;left:0.75rem;top:50%;transform:translateY(-50%);color:var(--text3);font-size:0.9rem}
+.filter-btn{padding:0.5rem 1rem;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text2);font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.2s;text-transform:uppercase;letter-spacing:0.05em}
+.filter-btn:hover,.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.filter-btn[data-filter="s"].active{background:var(--s-tier);border-color:var(--s-tier)}
+.filter-btn[data-filter="a"].active{background:var(--a-tier);border-color:var(--a-tier);color:#000}
+.filter-btn[data-filter="b"].active{background:var(--b-tier);border-color:var(--b-tier);color:#000}
+.filter-btn[data-filter="c"].active{background:var(--c-tier);border-color:var(--c-tier)}
+.filter-btn[data-filter="chains"].active{background:var(--chain);border-color:var(--chain);color:#000}
+.filter-btn[data-filter="bestiary"].active{background:var(--beast);border-color:var(--beast)}
+
+/* MAIN CONTENT */
+.main{max-width:900px;margin:0 auto;padding:2rem}
+
+/* SECTION HEADERS */
+.section-header{display:flex;align-items:center;gap:0.75rem;margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)}
+.section-header h2{font-size:1.4rem;font-weight:700}
+.tier-badge{padding:0.2rem 0.6rem;border-radius:4px;font-size:0.7rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase}
+.tier-badge.s{background:var(--s-tier);color:#000}
+.tier-badge.a{background:var(--a-tier);color:#000}
+.tier-badge.b{background:var(--b-tier);color:#000}
+.tier-badge.c{background:var(--c-tier);color:#fff}
+.tier-badge.chains{background:var(--chain);color:#000}
+.tier-badge.bestiary{background:var(--beast);color:#fff}
+.tier-desc{color:var(--text3);font-size:0.85rem;margin-left:auto}
+
+/* SPELL CARDS */
+.spell-grid{display:grid;grid-template-columns:1fr;gap:0.75rem}
+.spell-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;transition:all 0.2s;cursor:default}
+.spell-card:hover{border-color:var(--accent);background:var(--surface2);box-shadow:0 0 20px var(--accent-glow)}
+.spell-card.hidden{display:none}
+.spell-top{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem}
+.spell-name{font-size:1.1rem;font-weight:700;color:#fff}
+.spell-trigger{font-family:var(--mono);font-size:0.75rem;color:var(--accent2);background:var(--accent-glow);padding:0.15rem 0.5rem;border-radius:4px;cursor:pointer;transition:background 0.2s;white-space:nowrap}
+.spell-trigger:hover{background:var(--accent);color:#fff}
+.spell-trigger.copied{background:#22c55e;color:#fff}
+.spell-benefit{color:var(--text);font-size:0.9rem;margin-bottom:0.75rem}
+.spell-protocol{margin:0;padding:0;list-style:none;counter-reset:step}
+.spell-protocol li{position:relative;padding-left:1.75rem;color:var(--text2);font-size:0.85rem;margin-bottom:0.25rem}
+.spell-protocol li::before{counter-increment:step;content:counter(step);position:absolute;left:0;color:var(--accent);font-weight:700;font-size:0.8rem;font-family:var(--mono)}
+.spell-tip{margin-top:0.5rem;padding:0.5rem 0.75rem;background:var(--surface3);border-radius:6px;font-size:0.8rem;color:var(--text2);border-left:2px solid var(--accent)}
+.spell-tip strong{color:var(--accent2)}
+
+/* CHAIN CARDS */
+.chain-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;transition:all 0.2s}
+.chain-card:hover{border-color:var(--chain);box-shadow:0 0 20px rgba(255,159,67,0.1)}
+.chain-card.hidden{display:none}
+.chain-name{font-size:1.05rem;font-weight:700;color:#fff}
+.chain-use{color:var(--text2);font-size:0.85rem;margin:0.25rem 0 0.5rem}
+.chain-flow{display:flex;align-items:center;gap:0.25rem;flex-wrap:wrap}
+.chain-spell{font-family:var(--mono);font-size:0.75rem;padding:0.2rem 0.5rem;background:var(--surface3);border-radius:4px;color:var(--accent2);white-space:nowrap}
+.chain-arrow{color:var(--text3);font-size:0.75rem}
+
+/* BESTIARY TABLE */
+.bestiary-grid{display:grid;grid-template-columns:1fr;gap:0.75rem}
+.beast-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;transition:all 0.2s}
+.beast-card:hover{border-color:var(--beast);box-shadow:0 0 20px rgba(224,86,160,0.1)}
+.beast-card.hidden{display:none}
+.beast-top{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.35rem}
+.beast-name{font-size:1.05rem;font-weight:700;color:#fff}
+.beast-danger{font-family:var(--mono);font-size:0.75rem;color:var(--s-tier)}
+.beast-problem{color:var(--text2);font-size:0.85rem;margin-bottom:0.5rem}
+.beast-counters{display:flex;gap:0.35rem;flex-wrap:wrap}
+.beast-counter{font-family:var(--mono);font-size:0.72rem;padding:0.15rem 0.45rem;background:rgba(224,86,160,0.15);border-radius:4px;color:var(--beast)}
+
+/* NAV DOTS */
+.nav-dots{position:fixed;right:1rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0.5rem;z-index:50}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:var(--border);cursor:pointer;transition:all 0.2s}
+.nav-dot:hover,.nav-dot.active{background:var(--accent);transform:scale(1.3)}
+
+/* FOOTER */
+.footer{text-align:center;padding:3rem 2rem;color:var(--text3);font-size:0.8rem;border-top:1px solid var(--border);margin-top:3rem}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--accent);color:#fff;padding:0.5rem 1.25rem;border-radius:8px;font-size:0.85rem;font-weight:600;opacity:0;transition:all 0.3s;z-index:200;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* MOBILE */
+@media(max-width:640px){
+  .hero{padding:2.5rem 1.25rem 2rem}
+  .hero h1{font-size:1.75rem}
+  .controls{padding:0.75rem 1rem}
+  .main{padding:1rem}
+  .spell-card,.chain-card,.beast-card{padding:1rem}
+  .nav-dots{display:none}
+  .chain-flow{gap:0.15rem}
+  .tier-desc{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>The Spell Book</h1>
+  <p class="sub">49 Spells from 49 AI/ML Books</p>
+  <p class="count">PHSFRS Reasoning OS</p>
+</div>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search-box">
+      <span class="icon">&#x1F50D;</span>
+      <input type="text" id="search" placeholder="Search spells, triggers, chains, monsters..." autocomplete="off">
+    </div>
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="s">S</button>
+    <button class="filter-btn" data-filter="a">A</button>
+    <button class="filter-btn" data-filter="b">B</button>
+    <button class="filter-btn" data-filter="c">C</button>
+    <button class="filter-btn" data-filter="chains">Chains</button>
+    <button class="filter-btn" data-filter="bestiary">Bestiary</button>
+  </div>
+</div>
+
+<div class="main" id="main">
+  <!-- S-TIER -->
+  <div class="section-header" data-section="s" id="sec-s">
+    <span class="tier-badge s">S-Tier</span>
+    <h2>Use Constantly</h2>
+    <span class="tier-desc">5 spells</span>
+  </div>
+  <div class="spell-grid" data-tier="s">
+
+    <div class="spell-card" data-tier="s" data-name="swot x3" data-trigger="swot this">
+      <div class="spell-top">
+        <span class="spell-name">SWOT x3</span>
+        <span class="spell-trigger" data-copy="SWOT this">"SWOT this"</span>
+      </div>
+      <p class="spell-benefit">Expose every hidden flaw in your plan. Three passes, each deeper than the last.</p>
+      <ol class="spell-protocol">
+        <li>Run full SWOT</li>
+        <li>Feed round 1 into round 2 - challenge assumptions</li>
+        <li>Synthesize all three into final plan with confidence %</li>
+      </ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Each round is a weak learner. The compounding across three is the whole point - don't skip rounds.</div>
+    </div>
+
+    <div class="spell-card" data-tier="s" data-name="red team" data-trigger="red team this">
+      <div class="spell-top">
+        <span class="spell-name">RED TEAM</span>
+        <span class="spell-trigger" data-copy="Red team this">"Red team this"</span>
+      </div>
+      <p class="spell-benefit">Destroy your own plan before the market does. Find every way it can fail.</p>
+      <ol class="spell-protocol">
+        <li>Take your plan as-is</li>
+        <li>Switch sides - become the attacker</li>
+        <li>List every failure mode, then revise to survive them all</li>
+      </ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Attack the WHOLE plan, not just obvious weak points. Quality opposition > quantity of iterations.</div>
+    </div>
+
+    <div class="spell-card" data-tier="s" data-name="blue team" data-trigger="blue team this">
+      <div class="spell-top">
+        <span class="spell-name">BLUE TEAM</span>
+        <span class="spell-trigger" data-copy="Blue team this">"Blue team this"</span>
+      </div>
+      <p class="spell-benefit">Aggressively find every path to SUCCESS. Beam search across approaches, ensemble winners, kill losers.</p>
+      <ol class="spell-protocol">
+        <li>Take the objective as-is</li>
+        <li>Switch sides - become the attacker FOR the objective</li>
+        <li>Generate 3-5 independent attack vectors toward success simultaneously</li>
+        <li>Run each path forward aggressively - no asking, no pausing</li>
+        <li>Kill paths that stall. Double down on traction. Ensemble survivors</li>
+      </ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Red Team finds ways to fail. Blue Team finds ways to WIN. Same adversarial energy, opposite polarity.</div>
+    </div>
+
+    <div class="spell-card" data-tier="s" data-name="drift" data-trigger="check for drift">
+      <div class="spell-top">
+        <span class="spell-name">DRIFT</span>
+        <span class="spell-trigger" data-copy="Check for drift">"Check for drift"</span>
+      </div>
+      <p class="spell-benefit">Catch when the world moved but your strategy didn't. The silent killer.</p>
+      <ol class="spell-protocol">
+        <li>Compare current reality against your assumptions</li>
+        <li>Check: inputs changed? Outcomes changed? Rules changed?</li>
+        <li>If yes - retrain, don't patch</li>
+      </ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Concept drift is deadliest - same inputs, different outcomes. Monitor recent windows, not lifetime averages.</div>
+    </div>
+
+    <div class="spell-card" data-tier="s" data-name="cost of wrong" data-trigger="what's the cost of wrong">
+      <div class="spell-top">
+        <span class="spell-name">COST OF WRONG</span>
+        <span class="spell-trigger" data-copy="What's the cost of wrong?">"What's the cost of wrong?"</span>
+      </div>
+      <p class="spell-benefit">Know which mistake will bankrupt you, then protect against THAT one.</p>
+      <ol class="spell-protocol">
+        <li>Missing an opportunity vs wasting resources - which costs more?</li>
+        <li>Tune your threshold toward catching the expensive mistake</li>
+        <li>Accept more of the cheap error to prevent the fatal one</li>
+      </ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> The threshold is a BUSINESS decision, not a technical one. Medical: catch all cancers. Spam: block all spam.</div>
+    </div>
+
+  </div>
+
+  <!-- A-TIER -->
+  <div class="section-header" data-section="a" id="sec-a">
+    <span class="tier-badge a">A-Tier</span>
+    <h2>High Frequency</h2>
+    <span class="tier-desc">18 spells</span>
+  </div>
+  <div class="spell-grid" data-tier="a">
+
+    <div class="spell-card" data-tier="a" data-name="ablate" data-trigger="ablate this">
+      <div class="spell-top"><span class="spell-name">ABLATE</span><span class="spell-trigger" data-copy="Ablate this">"Ablate this"</span></div>
+      <p class="spell-benefit">Find what's actually critical by removing things one at a time.</p>
+      <ol class="spell-protocol"><li>List every component</li><li>Remove one - what breaks?</li><li>Breaks badly = critical. Nothing changes = cut it</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Most dangerous: components that SEEM removable but cause cascade failures downstream.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="distill" data-trigger="distill this">
+      <div class="spell-top"><span class="spell-name">DISTILL</span><span class="spell-trigger" data-copy="Distill this">"Distill this"</span></div>
+      <p class="spell-benefit">Compress anything to 2 sentences. If you can't, you don't understand it yet.</p>
+      <ol class="spell-protocol"><li>Take the full complex thing</li><li>Compress to 2 sentences retaining 90% value</li><li>That becomes the operating directive</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Preserve confidence levels, not just decisions. 'We're 60% sure' beats 'Do X.'</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="loss function" data-trigger="what's the loss function">
+      <div class="spell-top"><span class="spell-name">LOSS FUNCTION</span><span class="spell-trigger" data-copy="What's the loss function?">"What's the loss function?"</span></div>
+      <p class="spell-benefit">Define exactly what you're optimizing BEFORE you start solving anything.</p>
+      <ol class="spell-protocol"><li>State the metric in one sentence</li><li>If you can't state it, you don't understand the problem</li><li>Every decision optimizes against this metric</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> 'Maximize revenue' vs 'maximize profit' vs 'maximize LTV' - same system, completely different behavior.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="curriculum" data-trigger="curriculum this">
+      <div class="spell-top"><span class="spell-name">CURRICULUM</span><span class="spell-trigger" data-copy="Curriculum this">"Curriculum this"</span></div>
+      <p class="spell-benefit">Learn in order: easy then hard. The sequence IS the shortcut.</p>
+      <ol class="spell-protocol"><li>Start easy - build confidence and fundamentals</li><li>Medium once easy is mastered</li><li>Hard only after medium clicks</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Bengio proved: ordered training converges FASTER than random. The ordering IS the optimization.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="reward" data-trigger="check the reward">
+      <div class="spell-top"><span class="spell-name">REWARD</span><span class="spell-trigger" data-copy="Check the reward">"Check the reward"</span></div>
+      <p class="spell-benefit">Your system optimizes for whatever you reward. Get the reward wrong, get gamed.</p>
+      <ol class="spell-protocol"><li>Define what 'good output' looks like - be specific</li><li>Shape: +quality, +speed, -cost</li><li>If agents start gaming it, the reward is wrong (Goodhart's Law)</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> 'Ticket complete' doesn't mean 'valuable output.' Shape for actual value.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="bandit" data-trigger="run a bandit">
+      <div class="spell-top"><span class="spell-name">BANDIT</span><span class="spell-trigger" data-copy="Run a bandit">"Run a bandit"</span></div>
+      <p class="spell-benefit">70% on what works, 30% on experiments. Adjust dynamically as evidence arrives.</p>
+      <ol class="spell-protocol"><li>Split resources: proven winners vs experiments</li><li>As evidence comes in, shift allocation</li><li>Winners get more. Losers get cut. Real-time.</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Thompson Sampling: the less you know about an option, the more you explore it.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="transfer" data-trigger="transfer from">
+      <div class="spell-top"><span class="spell-name">TRANSFER</span><span class="spell-trigger" data-copy="Transfer from">"Transfer from"</span></div>
+      <p class="spell-benefit">Already solved something similar? Clone 80%, customize 20%. Skip the cold start.</p>
+      <ol class="spell-protocol"><li>Take reasoning/process from Domain A</li><li>Apply to Domain B - 80% reuse, 20% customize</li><li>Months collapse to weeks</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Deeper layers transfer better. Industry knowledge transfers; product positioning needs customization.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="calibrate" data-trigger="calibrate this">
+      <div class="spell-top"><span class="spell-name">CALIBRATE</span><span class="spell-trigger" data-copy="Calibrate this">"Calibrate this"</span></div>
+      <p class="spell-benefit">Is your system's confidence actually matched to reality? Overconfidence kills.</p>
+      <ol class="spell-protocol"><li>Says 90% confident - is it right 90% of the time?</li><li>Track actual hit rate vs stated confidence</li><li>An agent that says 'I'm not sure' is more valuable than one always at 95%</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> If it claims 95% but hits 70%, discount all future claims by 25%.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="attention" data-trigger="what deserves attention">
+      <div class="spell-top"><span class="spell-name">ATTENTION</span><span class="spell-trigger" data-copy="What deserves attention?">"What deserves attention?"</span></div>
+      <p class="spell-benefit">Not all signals are equal. Weight by relevance, ignore the noise.</p>
+      <ol class="spell-protocol"><li>Don't process all inputs equally</li><li>Identify which signals actually matter</li><li>Multi-head: check multiple hypotheses simultaneously</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Query = what am I deciding? Keys = all info. Attention score = which keys matter for this query.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="foundation" data-trigger="foundation first">
+      <div class="spell-top"><span class="spell-name">FOUNDATION</span><span class="spell-trigger" data-copy="Foundation first">"Foundation first"</span></div>
+      <p class="spell-benefit">Use existing platforms before building custom. Use > Prompt > Fine-tune > Build.</p>
+      <ol class="spell-protocol"><li>Try existing tools as-is first</li><li>Customize/prompt second</li><li>Build custom ONLY when nothing exists</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> 80% solved by prompting. 15% by fine-tuning. 5% actually need custom.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="leakage" data-trigger="check for leakage">
+      <div class="spell-top"><span class="spell-name">LEAKAGE</span><span class="spell-trigger" data-copy="Check for leakage">"Check for leakage"</span></div>
+      <p class="spell-benefit">If your results seem too good, your test is contaminated. All metrics are lies.</p>
+      <ol class="spell-protocol"><li>Is training data leaking into test data?</li><li>Temporal leakage is sneakiest - using future to predict past</li><li>'Too good to be true' = investigate leakage FIRST</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Segregate ruthlessly. Temporal splits for anything time-based.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="curate" data-trigger="curate the inputs">
+      <div class="spell-top"><span class="spell-name">CURATE</span><span class="spell-trigger" data-copy="Curate the inputs">"Curate the inputs"</span></div>
+      <p class="spell-benefit">10K clean inputs beat 1M noisy ones. Quality over quantity, always.</p>
+      <ol class="spell-protocol"><li>Filter: remove garbage (rule-based first)</li><li>Deduplicate: copies cause overfitting</li><li>Spot-check: manually verify a sample</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> One great ticket beats five vague ones. Curate your inputs.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="latent" data-trigger="find the latent variables">
+      <div class="spell-top"><span class="spell-name">LATENT</span><span class="spell-trigger" data-copy="Find the latent variables">"Find the latent variables"</span></div>
+      <p class="spell-benefit">Find the 5-10 hidden variables that drive 90% of visible behavior.</p>
+      <ol class="spell-protocol"><li>Don't operate on surface symptoms</li><li>Find the lower-dimensional controls underneath</li><li>Those variables ARE the control panel</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Customers aren't 1000 data points. They're 5-10 factors: price sensitivity, loyalty, frequency.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="align" data-trigger="align this">
+      <div class="spell-top"><span class="spell-name">ALIGN</span><span class="spell-trigger" data-copy="Align this">"Align this"</span></div>
+      <p class="spell-benefit">Your system is capable but unhelpful? That's an alignment problem, not a capability one.</p>
+      <ol class="spell-protocol"><li>Gap between 'technically works' and 'actually useful' = alignment gap</li><li>Fix with preference data - show good vs bad examples</li><li>Competent but useless = wrong alignment, not missing ability</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Most agent problems are alignment, not capability. Fix with examples in instructions, not more power.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="embed" data-trigger="embed this">
+      <div class="spell-top"><span class="spell-name">EMBED</span><span class="spell-trigger" data-copy="Embed this">"Embed this"</span></div>
+      <p class="spell-benefit">Turn complex things into comparable numbers. Search, compare, and match anything.</p>
+      <ol class="spell-protocol"><li>Convert anything (people, products, text) into number arrays</li><li>Similar things = close numbers. Different = far apart</li><li>Search/compare/cluster becomes trivial</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> King - Man + Woman = Queen. The vector space captures RELATIONSHIPS, not just labels.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="adversarial" data-trigger="adversarial test this">
+      <div class="spell-top"><span class="spell-name">ADVERSARIAL</span><span class="spell-trigger" data-copy="Adversarial test this">"Adversarial test this"</span></div>
+      <p class="spell-benefit">Test with hostile inputs designed to break you. Find exploits before enemies do.</p>
+      <ol class="spell-protocol"><li>Don't test with normal inputs - test with HOSTILE ones</li><li>Tiny changes that flip outputs = vulnerability found</li><li>Find them before competitors/users do</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Adding invisible noise can flip 99.9% panda to 99.9% gibbon. Confident predictions sit on razor edges.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="pipeline" data-trigger="pipeline this">
+      <div class="spell-top"><span class="spell-name">PIPELINE</span><span class="spell-trigger" data-copy="Pipeline this">"Pipeline this"</span></div>
+      <p class="spell-benefit">Chain stages where each feeds the next. Bottleneck stage = optimize THAT one.</p>
+      <ol class="spell-protocol"><li>Break complex process into sequential stages</li><li>Each stage: one job, clear input/output</li><li>Find the bottleneck stage - optimize only that (Goldratt)</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> You can swap any stage independently. New model? Swap it. Better filter? Drop it in.</div>
+    </div>
+
+    <div class="spell-card" data-tier="a" data-name="feature engineer" data-trigger="engineer the features">
+      <div class="spell-top"><span class="spell-name">FEATURE ENGINEER</span><span class="spell-trigger" data-copy="Engineer the features">"Engineer the features"</span></div>
+      <p class="spell-benefit">The right inputs matter more than the right model. Show garbage, get garbage.</p>
+      <ol class="spell-protocol"><li>Raw data is rarely ready - transform into informative signals</li><li>Domain knowledge beats fancy algorithms</li><li>If the signal isn't in your features, no model finds it</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Feature engineering won more Kaggle competitions than model architecture.</div>
+    </div>
+
+  </div>
+
+  <!-- B-TIER -->
+  <div class="section-header" data-section="b" id="sec-b">
+    <span class="tier-badge b">B-Tier</span>
+    <h2>Situational</h2>
+    <span class="tier-desc">16 spells</span>
+  </div>
+  <div class="spell-grid" data-tier="b">
+
+    <div class="spell-card" data-tier="b" data-name="ensemble" data-trigger="ensemble this">
+      <div class="spell-top"><span class="spell-name">ENSEMBLE</span><span class="spell-trigger" data-copy="Ensemble this">"Ensemble this"</span></div>
+      <p class="spell-benefit">Three independent solutions fused into one. The errors cancel out.</p>
+      <ol class="spell-protocol"><li>Generate 3 independent approaches (no cross-contamination)</li><li>Evaluate each on your metric</li><li>Fuse best elements</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Independence is critical. Same logic = same errors. Different angles = different errors = they cancel.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="regularize" data-trigger="regularize this">
+      <div class="spell-top"><span class="spell-name">REGULARIZE</span><span class="spell-trigger" data-copy="Regularize this">"Regularize this"</span></div>
+      <p class="spell-benefit">Does it work in 3 different scenarios? If not, simplify until it generalizes.</p>
+      <ol class="spell-protocol"><li>Test across 3+ different scenarios</li><li>If it only works for one case, it's overfit</li><li>Add constraints. Simplify. Prefer flexible over specialized</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> L1 deletes useless things. L2 moderates everything. Dropout forces redundancy.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="backprop" data-trigger="backprop this failure">
+      <div class="spell-top"><span class="spell-name">BACKPROP</span><span class="spell-trigger" data-copy="Backprop this failure">"Backprop this failure"</span></div>
+      <p class="spell-benefit">Trace any failure backward through the decision chain to the actual root cause.</p>
+      <ol class="spell-protocol"><li>Start at the failure</li><li>Trace backward - at each node: did this help or hurt?</li><li>Biggest error contribution = root cause. Fix THAT, not symptoms</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Bad output -> wrong agent -> unclear ticket -> rushed dispatch -> one bad instruction line. Fix the line.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="hedge" data-trigger="hedge this">
+      <div class="spell-top"><span class="spell-name">HEDGE</span><span class="spell-trigger" data-copy="Hedge this">"Hedge this"</span></div>
+      <p class="spell-benefit">No single point of failure. If one thing dies, the system survives.</p>
+      <ol class="spell-protocol"><li>Identify irreplaceable components</li><li>Build backup paths for each</li><li>Test: randomly remove one component. Does it survive?</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Dropout: randomly disable 50% of neurons, forcing every neuron to be useful. Apply to your stack.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="active" data-trigger="active learn this">
+      <div class="spell-top"><span class="spell-name">ACTIVE</span><span class="spell-trigger" data-copy="Active learn this">"Active learn this"</span></div>
+      <p class="spell-benefit">Ask the most informative questions first. 2-10x more signal per question.</p>
+      <ol class="spell-protocol"><li>Don't sample randomly - target the most uncertain cases</li><li>Boundary cases teach 20x more than obvious ones</li><li>Each question maximizes information gained</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Find the 50 people at the boundary of buying vs not. They teach more than 500 confirmed fans.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="lab vs live" data-trigger="lab or live">
+      <div class="spell-top"><span class="spell-name">LAB vs LIVE</span><span class="spell-trigger" data-copy="Lab or live?">"Lab or live?"</span></div>
+      <p class="spell-benefit">Lab metrics lie. Test in actual production conditions or you'll be surprised.</p>
+      <ol class="spell-protocol"><li>Lab: clean data, infinite time, controlled conditions</li><li>Production: noise, latency, edge cases, real users</li><li>Build canary deployments (5% real traffic) to bridge the gap</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Shadow mode: run new system alongside old, compare results before switching.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="compress" data-trigger="compress this">
+      <div class="spell-top"><span class="spell-name">COMPRESS</span><span class="spell-trigger" data-copy="Compress this">"Compress this"</span></div>
+      <p class="spell-benefit">Same quality at a fraction of the cost. Cut waste, not capability.</p>
+      <ol class="spell-protocol"><li>Reduce precision where it doesn't matter (quantize)</li><li>Process similar operations together (batch)</li><li>Generate multiple candidates in parallel, verify once (speculative)</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> 32-bit to 4-bit quantization = 4-8x faster with minimal quality loss. Most precision is WASTED.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="mode lock" data-trigger="check for mode lock">
+      <div class="spell-top"><span class="spell-name">MODE LOCK</span><span class="spell-trigger" data-copy="Check for mode lock">"Check for mode lock"</span></div>
+      <p class="spell-benefit">System gives the same answer every time? Inject diversity. Break out of the rut.</p>
+      <ol class="spell-protocol"><li>Recognize: one path is over-rewarded, alternatives starved</li><li>Inject noise, change the reward, penalize repetition</li><li>Force exploration of alternatives</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> If every report sounds the same, every hire looks the same - you've mode-collapsed.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="scaffold" data-trigger="scaffold this">
+      <div class="spell-top"><span class="spell-name">SCAFFOLD</span><span class="spell-trigger" data-copy="Scaffold this">"Scaffold this"</span></div>
+      <p class="spell-benefit">Structure the reasoning BEFORE expecting the answer. 2-5x fewer errors.</p>
+      <ol class="spell-protocol"><li>Chain-of-Thought: force step-by-step reasoning</li><li>Self-Consistency: run multiple reasoning paths, majority vote</li><li>Tree-of-Thought: explore branches, prune bad ones</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> SCAFFOLD = BEAM SEARCH on reasoning + ENSEMBLE on answers. They compose.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="anneal" data-trigger="anneal this">
+      <div class="spell-top"><span class="spell-name">ANNEAL</span><span class="spell-trigger" data-copy="Anneal this">"Anneal this"</span></div>
+      <p class="spell-benefit">Start with chaos, systematically cool to find the global best. Escape comfort zones.</p>
+      <ol class="spell-protocol"><li>Start HIGH randomness - explore everything</li><li>Gradually reduce randomness over time</li><li>Early: accept worse options to escape traps. Late: only accept improvements</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> This is how you escape the Local Minimum Trap. Accept short-term worse to find long-term best.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="momentum" data-trigger="check momentum">
+      <div class="spell-top"><span class="spell-name">MOMENTUM</span><span class="spell-trigger" data-copy="Check momentum">"Check momentum"</span></div>
+      <p class="spell-benefit">When something's working, lean harder. The direction compounds.</p>
+      <ol class="spell-protocol"><li>Track direction of recent progress</li><li>Consistent direction = accelerate investment</li><li>Oscillating = something's wrong, investigate</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Don't pivot on one bad week if the trend is good. Momentum carries you through small dips.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="augment" data-trigger="augment the data">
+      <div class="spell-top"><span class="spell-name">AUGMENT</span><span class="spell-trigger" data-copy="Augment the data">"Augment the data"</span></div>
+      <p class="spell-benefit">Limited data? Transform what you have to create 10x more signal.</p>
+      <ol class="spell-protocol"><li>Transform existing inputs (rotate, paraphrase, noise, remix)</li><li>10x your effective dataset without collecting new data</li><li>Augmented data must be REALISTIC - no impossible examples</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Flipped cat = still a cat. Upside-down cat = not realistic. Keep augmentations plausible.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="prune" data-trigger="prune this">
+      <div class="spell-top"><span class="spell-name">PRUNE</span><span class="spell-trigger" data-copy="Prune this">"Prune this"</span></div>
+      <p class="spell-benefit">Surgically remove dead weight. Permanently. 90% can go with less than 1% quality loss.</p>
+      <ol class="spell-protocol"><li>Find what contributes least (near-zero impact)</li><li>Remove it permanently (not just disable - delete)</li><li>Smaller, faster, cheaper. Almost no quality loss</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Lottery ticket hypothesis: every complex system contains a lean version that performs equally well. Find it.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="cross-validate" data-trigger="cross-validate this">
+      <div class="spell-top"><span class="spell-name">CROSS-VALIDATE</span><span class="spell-trigger" data-copy="Cross-validate this">"Cross-validate this"</span></div>
+      <p class="spell-benefit">Test on every fold. No lucky splits. Your true performance has nowhere to hide.</p>
+      <ol class="spell-protocol"><li>Split into K groups. Train on K-1, test on the held-out group</li><li>Rotate so every group gets tested</li><li>Average performance = true capability. Variance = stability</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> High variance across folds = your success depends on luck, not skill.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="gate" data-trigger="gate this">
+      <div class="spell-top"><span class="spell-name">GATE</span><span class="spell-trigger" data-copy="Gate this">"Gate this"</span></div>
+      <p class="spell-benefit">Not everything needs the same processing. Route to specialists. 8x capacity, same cost.</p>
+      <ol class="spell-protocol"><li>Don't send everything through everything</li><li>Build a lightweight router that picks the right specialist</li><li>Premium -> white-glove. Standard -> self-serve</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Mixture of Experts: 8x parameters, same inference cost. Route to the right expert per input.</div>
+    </div>
+
+    <div class="spell-card" data-tier="b" data-name="checkpoint" data-trigger="checkpoint">
+      <div class="spell-top"><span class="spell-name">CHECKPOINT</span><span class="spell-trigger" data-copy="Checkpoint">"Checkpoint"</span></div>
+      <p class="spell-benefit">Save state at every good point. If the next move fails, roll back instantly.</p>
+      <ol class="spell-protocol"><li>Save at every milestone</li><li>Experiment fails? Roll back to last good state</li><li>Never lose more than one step of progress</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Combined with EARLY STOP: checkpoint at best performance, stop when it degrades, load the best save.</div>
+    </div>
+
+  </div>
+
+  <!-- C-TIER -->
+  <div class="section-header" data-section="c" id="sec-c">
+    <span class="tier-badge c">C-Tier</span>
+    <h2>Utility</h2>
+    <span class="tier-desc">10 spells</span>
+  </div>
+  <div class="spell-grid" data-tier="c">
+
+    <div class="spell-card" data-tier="c" data-name="temperature" data-trigger="high low zero temp">
+      <div class="spell-top"><span class="spell-name">TEMPERATURE</span><span class="spell-trigger" data-copy="High temp">"High/Low/Zero temp"</span></div>
+      <p class="spell-benefit">Control randomness. High = creative brainstorm. Low = precise execution. Zero = one best answer.</p>
+      <ol class="spell-protocol"><li>High = go wide, diverge, brainstorm</li><li>Low = go narrow, converge, execute</li><li>Zero = deterministic, facts only</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Brainstorm at high temp, narrow to top 3, zero temp for final decision.</div>
+    </div>
+
+    <div class="spell-card" data-tier="c" data-name="beam search" data-trigger="beam search">
+      <div class="spell-top"><span class="spell-name">BEAM SEARCH</span><span class="spell-trigger" data-copy="Beam search 3">"Beam search N"</span></div>
+      <p class="spell-benefit">Explore N paths in parallel. Keep the best, kill the weak. Not greedy, not exhaustive.</p>
+      <ol class="spell-protocol"><li>Explore top 3-5 paths simultaneously</li><li>After first milestone, prune weakest</li><li>Double down on survivors. Select winner</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> N=1 is greedy (misses better paths). N=infinity is impossible. Sweet spot: 3-5.</div>
+    </div>
+
+    <div class="spell-card" data-tier="c" data-name="void" data-trigger="void">
+      <div class="spell-top"><span class="spell-name">VOID</span><span class="spell-trigger" data-copy="Void">"Void"</span></div>
+      <p class="spell-benefit">Stop analyzing. Ship it. NOW. The overthinking IS the problem.</p>
+      <ol class="spell-protocol"><li>Stop all analysis</li><li>Act from no-mind</li><li>Ship</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Emergency brake on iteration 4+. The sword moves before the mind thinks. (Musashi)</div>
+    </div>
+
+    <div class="spell-card" data-tier="c" data-name="leverage" data-trigger="what's the leverage">
+      <div class="spell-top"><span class="spell-name">LEVERAGE</span><span class="spell-trigger" data-copy="What's the leverage?">"What's the leverage?"</span></div>
+      <p class="spell-benefit">Find the one action with the highest output per unit effort. Pull THAT lever only.</p>
+      <ol class="spell-protocol"><li>List all possible actions</li><li>Score: output per unit effort</li><li>Highest ratio = the lever. Ignore everything else</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Setting direction for 10 people = higher leverage than doing one task yourself. (Grove)</div>
+    </div>
+
+    <div class="spell-card" data-tier="c" data-name="smaller circles" data-trigger="smaller circles">
+      <div class="spell-top"><span class="spell-name">SMALLER CIRCLES</span><span class="spell-trigger" data-copy="Smaller circles">"Smaller circles"</span></div>
+      <p class="spell-benefit">Find the fractal core - the smallest version that contains the full essence.</p>
+      <ol class="spell-protocol"><li>Find simplest version that captures the FULL dynamic</li><li>Not just 'less' (MVP) - the micro that teaches the macro</li><li>Master the small circle. It contains the large circle</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Compression that preserves the full dynamic. The irreducible core. (Waitzkin)</div>
+    </div>
+
+    <div class="spell-card" data-tier="c" data-name="clip" data-trigger="clip this">
+      <div class="spell-top"><span class="spell-name">CLIP</span><span class="spell-trigger" data-copy="Clip this">"Clip this"</span></div>
+      <p class="spell-benefit">Hard cap on anything that could explode. Boundaries prevent catastrophe.</p>
+      <ol class="spell-protocol"><li>Identify unbounded variables (spend, scope, risk)</li><li>Set hard maximum</li><li>One runaway decision shouldn't bankrupt operations</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> CLIP sets the hard limit. REGULARIZE prevents needing it. Use both.</div>
+    </div>
+
+    <div class="spell-card" data-tier="c" data-name="online" data-trigger="learn online">
+      <div class="spell-top"><span class="spell-name">ONLINE</span><span class="spell-trigger" data-copy="Learn online">"Learn online"</span></div>
+      <p class="spell-benefit">Learn as you work. Don't retrain from scratch - update incrementally.</p>
+      <ol class="spell-protocol"><li>Production feedback improves the system over time</li><li>Replay old successes alongside new data (prevent forgetting)</li><li>Test new versions before deploying</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Keep a 'greatest hits' library. Replay alongside new work to maintain skills.</div>
+    </div>
+
+    <div class="spell-card" data-tier="c" data-name="decay" data-trigger="decay the step size">
+      <div class="spell-top"><span class="spell-name">DECAY</span><span class="spell-trigger" data-copy="Decay the step size">"Decay the step size"</span></div>
+      <p class="spell-benefit">Big moves early, tiny adjustments late. Don't overshoot your target.</p>
+      <ol class="spell-protocol"><li>Start with large steps (fast progress)</li><li>Reduce step size as you approach the goal</li><li>Prevents overshooting the optimal solution</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Too fast forever = oscillate and never converge. Big pivots early, fine-tuning late.</div>
+    </div>
+
+    <div class="spell-card" data-tier="c" data-name="bootstrap" data-trigger="bootstrap this">
+      <div class="spell-top"><span class="spell-name">BOOTSTRAP</span><span class="spell-trigger" data-copy="Bootstrap this">"Bootstrap this"</span></div>
+      <p class="spell-benefit">Don't need more data to measure uncertainty. Resample what you have.</p>
+      <ol class="spell-protocol"><li>Resample from your existing data (with replacement)</li><li>Run analysis on each resample</li><li>Variation across resamples = your uncertainty</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> The Swiss Army knife of statistics. No assumptions needed about the underlying distribution.</div>
+    </div>
+
+    <div class="spell-card" data-tier="c" data-name="early stop" data-trigger="early stop">
+      <div class="spell-top"><span class="spell-name">EARLY STOP</span><span class="spell-trigger" data-copy="Early stop">"Early stop"</span></div>
+      <p class="spell-benefit">More training past the sweet spot = memorizing, not learning. Know when to stop.</p>
+      <ol class="spell-protocol"><li>Monitor validation performance (not training performance)</li><li>When it stops improving, STOP</li><li>Load your best CHECKPOINT. That was the peak.</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Free to implement, prevents overfitting. Patience of 5-10 rounds prevents stopping on a fluke dip.</div>
+    </div>
+
+    <div class="spell-card" data-tier="c" data-name="cold start" data-trigger="cold start protocol">
+      <div class="spell-top"><span class="spell-name">COLD START</span><span class="spell-trigger" data-copy="Cold start protocol">"Cold start protocol"</span></div>
+      <p class="spell-benefit">Zero users, zero data. Bootstrap with rules, transition to data-driven as volume grows.</p>
+      <ol class="spell-protocol"><li>Start with heuristics and expert rules</li><li>Rules generate the first data</li><li>Transition: rules -> data-driven as volume grows</li></ol>
+      <div class="spell-tip"><strong>Pro tip:</strong> Your cold start solution doesn't have to be great. Just good enough to generate the data that feeds the real system.</div>
+    </div>
+
+  </div>
+
+  <!-- COMBAT CHAINS -->
+  <div class="section-header" data-section="chains" id="sec-chains">
+    <span class="tier-badge chains">Chains</span>
+    <h2>Combat Chains</h2>
+    <span class="tier-desc">11 pre-built sequences</span>
+  </div>
+  <div class="spell-grid" data-tier="chains">
+
+    <div class="chain-card" data-name="core chain">
+      <div class="chain-name">Core Chain</div>
+      <div class="chain-use">Any decision. The default thinking sequence.</div>
+      <div class="chain-flow"><span class="chain-spell">LOSS FUNCTION</span><span class="chain-arrow">-></span><span class="chain-spell">BEAM SEARCH</span><span class="chain-arrow">-></span><span class="chain-spell">ABLATE</span><span class="chain-arrow">-></span><span class="chain-spell">RED TEAM</span><span class="chain-arrow">-></span><span class="chain-spell">DISTILL</span><span class="chain-arrow">-></span><span class="chain-spell">VOID</span></div>
+    </div>
+
+    <div class="chain-card" data-name="revenue check">
+      <div class="chain-name">Revenue Check</div>
+      <div class="chain-use">Before investing in any revenue initiative.</div>
+      <div class="chain-flow"><span class="chain-spell">COST OF WRONG</span><span class="chain-arrow">-></span><span class="chain-spell">REWARD</span><span class="chain-arrow">-></span><span class="chain-spell">BANDIT</span><span class="chain-arrow">-></span><span class="chain-spell">CURRICULUM</span></div>
+    </div>
+
+    <div class="chain-card" data-name="system health">
+      <div class="chain-name">System Health</div>
+      <div class="chain-use">Regular diagnostic sweep for production systems.</div>
+      <div class="chain-flow"><span class="chain-spell">DRIFT</span><span class="chain-arrow">-></span><span class="chain-spell">LEAKAGE</span><span class="chain-arrow">-></span><span class="chain-spell">CALIBRATE</span><span class="chain-arrow">-></span><span class="chain-spell">HEDGE</span></div>
+    </div>
+
+    <div class="chain-card" data-name="emergency brake">
+      <div class="chain-name">Emergency Brake</div>
+      <div class="chain-use">Something broke. Stop bleeding, find root cause, recover.</div>
+      <div class="chain-flow"><span class="chain-spell">CHECKPOINT</span><span class="chain-arrow">-></span><span class="chain-spell">BACKPROP</span><span class="chain-arrow">-></span><span class="chain-spell">CLIP</span><span class="chain-arrow">-></span><span class="chain-spell">VOID</span></div>
+    </div>
+
+    <div class="chain-card" data-name="research sprint">
+      <div class="chain-name">Research Sprint</div>
+      <div class="chain-use">Exploring a new domain or problem space.</div>
+      <div class="chain-flow"><span class="chain-spell">LOSS FUNCTION</span><span class="chain-arrow">-></span><span class="chain-spell">CURATE</span><span class="chain-arrow">-></span><span class="chain-spell">BEAM SEARCH</span><span class="chain-arrow">-></span><span class="chain-spell">SCAFFOLD</span><span class="chain-arrow">-></span><span class="chain-spell">ABLATE</span><span class="chain-arrow">-></span><span class="chain-spell">DISTILL</span></div>
+    </div>
+
+    <div class="chain-card" data-name="build sprint">
+      <div class="chain-name">Build Sprint</div>
+      <div class="chain-use">Building something new from scratch.</div>
+      <div class="chain-flow"><span class="chain-spell">FOUNDATION</span><span class="chain-arrow">-></span><span class="chain-spell">LATENT</span><span class="chain-arrow">-></span><span class="chain-spell">ENSEMBLE</span><span class="chain-arrow">-></span><span class="chain-spell">RED TEAM</span><span class="chain-arrow">-></span><span class="chain-spell">ALIGN</span><span class="chain-arrow">-></span><span class="chain-spell">COMPRESS</span></div>
+    </div>
+
+    <div class="chain-card" data-name="new market entry">
+      <div class="chain-name">New Market Entry</div>
+      <div class="chain-use">Entering a new domain with zero data or users.</div>
+      <div class="chain-flow"><span class="chain-spell">COLD START</span><span class="chain-arrow">-></span><span class="chain-spell">TRANSFER</span><span class="chain-arrow">-></span><span class="chain-spell">CURRICULUM</span><span class="chain-arrow">-></span><span class="chain-spell">FOUNDATION</span><span class="chain-arrow">-></span><span class="chain-spell">BANDIT</span></div>
+    </div>
+
+    <div class="chain-card" data-name="system hardening">
+      <div class="chain-name">System Hardening</div>
+      <div class="chain-use">Making a working system bulletproof.</div>
+      <div class="chain-flow"><span class="chain-spell">CROSS-VALIDATE</span><span class="chain-arrow">-></span><span class="chain-spell">ADVERSARIAL</span><span class="chain-arrow">-></span><span class="chain-spell">RED TEAM</span><span class="chain-arrow">-></span><span class="chain-spell">PRUNE</span><span class="chain-arrow">-></span><span class="chain-spell">CHECKPOINT</span></div>
+    </div>
+
+    <div class="chain-card" data-name="scale up">
+      <div class="chain-name">Scale Up</div>
+      <div class="chain-use">Growing from 10 users to 10,000.</div>
+      <div class="chain-flow"><span class="chain-spell">PIPELINE</span><span class="chain-arrow">-></span><span class="chain-spell">COMPRESS</span><span class="chain-arrow">-></span><span class="chain-spell">GATE</span><span class="chain-arrow">-></span><span class="chain-spell">HEDGE</span><span class="chain-arrow">-></span><span class="chain-spell">CHECKPOINT</span><span class="chain-arrow">-></span><span class="chain-spell">LAB vs LIVE</span></div>
+    </div>
+
+    <div class="chain-card" data-name="learning loop">
+      <div class="chain-name">Learning Loop</div>
+      <div class="chain-use">Continuous improvement cycle for agents and systems.</div>
+      <div class="chain-flow"><span class="chain-spell">CALIBRATE</span><span class="chain-arrow">-></span><span class="chain-spell">DRIFT</span><span class="chain-arrow">-></span><span class="chain-spell">AUGMENT</span><span class="chain-arrow">-></span><span class="chain-spell">ONLINE</span><span class="chain-arrow">-></span><span class="chain-spell">EARLY STOP</span><span class="chain-arrow">-></span><span class="chain-spell">CHECKPOINT</span></div>
+    </div>
+
+    <div class="chain-card" data-name="blue team blitz">
+      <div class="chain-name">Blue Team Blitz</div>
+      <div class="chain-use">Aggressively attack an objective until it falls. No pausing, no asking.</div>
+      <div class="chain-flow"><span class="chain-spell">LOSS FUNCTION</span><span class="chain-arrow">-></span><span class="chain-spell">BLUE TEAM</span><span class="chain-arrow">-></span><span class="chain-spell">BEAM SEARCH</span><span class="chain-arrow">-></span><span class="chain-spell">VOID</span><span class="chain-arrow">-></span><span class="chain-spell">ENSEMBLE</span><span class="chain-arrow">-></span><span class="chain-spell">CHECKPOINT</span></div>
+    </div>
+
+  </div>
+
+  <!-- BESTIARY -->
+  <div class="section-header" data-section="bestiary" id="sec-bestiary">
+    <span class="tier-badge bestiary">Bestiary</span>
+    <h2>Monster Lookup</h2>
+    <span class="tier-desc">20 monsters</span>
+  </div>
+  <div class="bestiary-grid" data-tier="bestiary">
+
+    <div class="beast-card" data-name="overfitting mimic"><div class="beast-top"><span class="beast-name">Overfitting Mimic</span><span class="beast-danger">4/5</span></div><p class="beast-problem">Works on known examples, fails on new ones</p><div class="beast-counters"><span class="beast-counter">REGULARIZE</span><span class="beast-counter">AUGMENT</span><span class="beast-counter">EARLY STOP</span><span class="beast-counter">CROSS-VALIDATE</span></div></div>
+
+    <div class="beast-card" data-name="vanishing gradient wraith"><div class="beast-top"><span class="beast-name">Vanishing Gradient Wraith</span><span class="beast-danger">3/5</span></div><p class="beast-problem">Deep system stops learning, signal dies</p><div class="beast-counters"><span class="beast-counter">SCAFFOLD</span><span class="beast-counter">MOMENTUM</span><span class="beast-counter">CHECKPOINT</span></div></div>
+
+    <div class="beast-card" data-name="cold start dragon"><div class="beast-top"><span class="beast-name">Cold Start Dragon</span><span class="beast-danger">5/5</span></div><p class="beast-problem">No data, no users, no momentum</p><div class="beast-counters"><span class="beast-counter">COLD START</span><span class="beast-counter">FOUNDATION</span><span class="beast-counter">BOOTSTRAP</span><span class="beast-counter">TRANSFER</span></div></div>
+
+    <div class="beast-card" data-name="dimensionality hydra"><div class="beast-top"><span class="beast-name">Dimensionality Hydra</span><span class="beast-danger">4/5</span></div><p class="beast-problem">More features makes it WORSE</p><div class="beast-counters"><span class="beast-counter">ABLATE</span><span class="beast-counter">EMBED</span><span class="beast-counter">PRUNE</span><span class="beast-counter">FEATURE ENGINEER</span></div></div>
+
+    <div class="beast-card" data-name="catastrophic forgetting lich"><div class="beast-top"><span class="beast-name">Catastrophic Forgetting Lich</span><span class="beast-danger">4/5</span></div><p class="beast-problem">Learning new skills destroys old ones</p><div class="beast-counters"><span class="beast-counter">ONLINE</span><span class="beast-counter">CHECKPOINT</span><span class="beast-counter">AUGMENT</span></div></div>
+
+    <div class="beast-card" data-name="exploding gradient elemental"><div class="beast-top"><span class="beast-name">Exploding Gradient Elemental</span><span class="beast-danger">3/5</span></div><p class="beast-problem">Numbers grow without bound, system self-destructs</p><div class="beast-counters"><span class="beast-counter">CLIP</span><span class="beast-counter">DECAY</span><span class="beast-counter">REGULARIZE</span><span class="beast-counter">CHECKPOINT</span></div></div>
+
+    <div class="beast-card" data-name="hallucination phantom"><div class="beast-top"><span class="beast-name">Hallucination Phantom</span><span class="beast-danger">5/5</span></div><p class="beast-problem">Confidently generates plausible nonsense</p><div class="beast-counters"><span class="beast-counter">CALIBRATE</span><span class="beast-counter">RED TEAM</span><span class="beast-counter">ADVERSARIAL</span></div></div>
+
+    <div class="beast-card" data-name="technical debt hydra"><div class="beast-top"><span class="beast-name">Technical Debt Hydra</span><span class="beast-danger">4/5</span></div><p class="beast-problem">Every fix creates two new bugs</p><div class="beast-counters"><span class="beast-counter">ABLATE</span><span class="beast-counter">BACKPROP</span><span class="beast-counter">PRUNE</span><span class="beast-counter">PIPELINE</span></div></div>
+
+    <div class="beast-card" data-name="local minimum trap"><div class="beast-top"><span class="beast-name">Local Minimum Trap</span><span class="beast-danger">3/5</span></div><p class="beast-problem">'Good enough' plateau, real best requires getting worse first</p><div class="beast-counters"><span class="beast-counter">ANNEAL</span><span class="beast-counter">ENSEMBLE</span><span class="beast-counter">BEAM SEARCH</span></div></div>
+
+    <div class="beast-card" data-name="distribution shift shapeshifter"><div class="beast-top"><span class="beast-name">Distribution Shift Shapeshifter</span><span class="beast-danger">5/5</span></div><p class="beast-problem">World changed, model didn't notice</p><div class="beast-counters"><span class="beast-counter">DRIFT</span><span class="beast-counter">CALIBRATE</span><span class="beast-counter">ONLINE</span><span class="beast-counter">LAB vs LIVE</span></div></div>
+
+    <div class="beast-card" data-name="data poisoning assassin"><div class="beast-top"><span class="beast-name">Data Poisoning Assassin</span><span class="beast-danger">4/5</span></div><p class="beast-problem">Corrupted inputs silently skew everything</p><div class="beast-counters"><span class="beast-counter">CURATE</span><span class="beast-counter">LEAKAGE</span><span class="beast-counter">RED TEAM</span><span class="beast-counter">ADVERSARIAL</span></div></div>
+
+    <div class="beast-card" data-name="scaling wall titan"><div class="beast-top"><span class="beast-name">Scaling Wall Titan</span><span class="beast-danger">5/5</span></div><p class="beast-problem">Works at 10 users, explodes at 10,000</p><div class="beast-counters"><span class="beast-counter">COMPRESS</span><span class="beast-counter">PIPELINE</span><span class="beast-counter">HEDGE</span><span class="beast-counter">GATE</span></div></div>
+
+    <div class="beast-card" data-name="feature creep slime"><div class="beast-top"><span class="beast-name">Feature Creep Slime</span><span class="beast-danger">3/5</span></div><p class="beast-problem">'Just one more feature' until nothing ships</p><div class="beast-counters"><span class="beast-counter">ABLATE</span><span class="beast-counter">LOSS FUNCTION</span><span class="beast-counter">SMALLER CIRCLES</span><span class="beast-counter">VOID</span></div></div>
+
+    <div class="beast-card" data-name="latency vampire"><div class="beast-top"><span class="beast-name">Latency Vampire</span><span class="beast-danger">3/5</span></div><p class="beast-problem">Death by a thousand milliseconds</p><div class="beast-counters"><span class="beast-counter">COMPRESS</span><span class="beast-counter">PIPELINE</span><span class="beast-counter">PRUNE</span><span class="beast-counter">GATE</span></div></div>
+
+    <div class="beast-card" data-name="survivorship bias ghost"><div class="beast-top"><span class="beast-name">Survivorship Bias Ghost</span><span class="beast-danger">4/5</span></div><p class="beast-problem">Studying successes but not failures</p><div class="beast-counters"><span class="beast-counter">RED TEAM</span><span class="beast-counter">COST OF WRONG</span><span class="beast-counter">CALIBRATE</span></div></div>
+
+    <div class="beast-card" data-name="goodhart's cobra"><div class="beast-top"><span class="beast-name">Goodhart's Cobra</span><span class="beast-danger">5/5</span></div><p class="beast-problem">Metric goes up, actual outcome goes down</p><div class="beast-counters"><span class="beast-counter">REWARD</span><span class="beast-counter">LOSS FUNCTION</span><span class="beast-counter">ALIGN</span><span class="beast-counter">RED TEAM</span></div></div>
+
+    <div class="beast-card" data-name="sunk cost zombie"><div class="beast-top"><span class="beast-name">Sunk Cost Zombie</span><span class="beast-danger">3/5</span></div><p class="beast-problem">Dead project keeps walking because of past investment</p><div class="beast-counters"><span class="beast-counter">COST OF WRONG</span><span class="beast-counter">BACKPROP</span><span class="beast-counter">VOID</span></div></div>
+
+    <div class="beast-card" data-name="premature optimization demon"><div class="beast-top"><span class="beast-name">Premature Optimization Demon</span><span class="beast-danger">3/5</span></div><p class="beast-problem">Perfecting things that might be deleted tomorrow</p><div class="beast-counters"><span class="beast-counter">LOSS FUNCTION</span><span class="beast-counter">SMALLER CIRCLES</span><span class="beast-counter">FOUNDATION</span></div></div>
+
+    <div class="beast-card" data-name="mode collapse worm"><div class="beast-top"><span class="beast-name">Mode Collapse Worm</span><span class="beast-danger">4/5</span></div><p class="beast-problem">Every output looks the same regardless of input</p><div class="beast-counters"><span class="beast-counter">MODE LOCK</span><span class="beast-counter">ANNEAL</span><span class="beast-counter">TEMPERATURE</span><span class="beast-counter">AUGMENT</span></div></div>
+
+    <div class="beast-card" data-name="black box oracle"><div class="beast-top"><span class="beast-name">Black Box Oracle</span><span class="beast-danger">3/5</span></div><p class="beast-problem">Accurate predictions, zero explainability</p><div class="beast-counters"><span class="beast-counter">ATTENTION</span><span class="beast-counter">LATENT</span><span class="beast-counter">SCAFFOLD</span><span class="beast-counter">DISTILL</span></div></div>
+
+  </div>
+
+</div>
+
+<div class="footer">
+  The Spell Book - PHSFRS - 49 Spells from 49 AI/ML Books
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+// SEARCH
+const searchInput = $('#search');
+const allCards = $$('.spell-card, .chain-card, .beast-card');
+const allSections = $$('.section-header');
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase().trim();
+  if (!q) { allCards.forEach(c => c.classList.remove('hidden')); allSections.forEach(s => s.style.display = ''); return; }
+
+  allCards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    const name = (card.dataset.name || '').toLowerCase();
+    const trigger = (card.dataset.trigger || '').toLowerCase();
+    const match = text.includes(q) || name.includes(q) || trigger.includes(q);
+    card.classList.toggle('hidden', !match);
+  });
+
+  // Hide empty sections
+  allSections.forEach(sec => {
+    const section = sec.dataset.section;
+    const grid = sec.nextElementSibling;
+    const visible = grid ? [...grid.children].some(c => !c.classList.contains('hidden')) : false;
+    sec.style.display = visible ? '' : 'none';
+  });
+});
+
+// FILTER
+const filterBtns = $$('.filter-btn');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+
+    searchInput.value = '';
+
+    if (filter === 'all') {
+      allCards.forEach(c => c.classList.remove('hidden'));
+      allSections.forEach(s => s.style.display = '');
+      return;
+    }
+
+    allSections.forEach(sec => {
+      sec.style.display = sec.dataset.section === filter ? '' : 'none';
+    });
+
+    allCards.forEach(card => {
+      const tier = card.dataset.tier || card.closest('[data-tier]')?.dataset.tier;
+      const parent = card.closest('.spell-grid, .bestiary-grid');
+      const parentTier = parent?.dataset.tier;
+      card.classList.toggle('hidden', parentTier !== filter && tier !== filter);
+    });
+  });
+});
+
+// COPY TRIGGER
+$$('.spell-trigger').forEach(trigger => {
+  trigger.addEventListener('click', () => {
+    const text = trigger.dataset.copy || trigger.textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      trigger.classList.add('copied');
+      trigger.textContent = 'Copied!';
+      const toast = $('#toast');
+      toast.textContent = `Copied: ${text}`;
+      toast.classList.add('show');
+      setTimeout(() => { toast.classList.remove('show'); }, 1500);
+      setTimeout(() => { trigger.classList.remove('copied'); trigger.textContent = `"${text}"`; }, 1500);
+    });
+  });
+});
+
+// KEYBOARD SHORTCUT
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== searchInput) {
+    e.preventDefault();
+    searchInput.focus();
+  }
+  if (e.key === 'Escape') {
+    searchInput.value = '';
+    searchInput.dispatchEvent(new Event('input'));
+    searchInput.blur();
+  }
+});
+</script>
+</body>
+</html>
